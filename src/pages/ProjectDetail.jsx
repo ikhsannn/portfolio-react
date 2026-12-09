@@ -11,6 +11,7 @@ import NotFound from './NotFound.jsx'
 import { projects, getProject } from '../data/projects.js'
 import { useLang } from '../i18n/LanguageContext.jsx'
 import { track } from '@vercel/analytics'
+import { defaultTitle } from '../components/pageTitle.js'
 
 function CaseBlock({ label, children }) {
   return (
@@ -56,7 +57,7 @@ export default function ProjectDetail() {
   useEffect(() => {
     if (title) document.title = `${title} · Ikhsan Abdillah`
     return () => {
-      document.title = 'Ikhsan Abdillah · Full-Stack Web Developer'
+      document.title = defaultTitle
     }
   }, [title])
 

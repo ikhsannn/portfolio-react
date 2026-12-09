@@ -135,7 +135,6 @@ function seoPages(url) {
       write(
         '404.html',
         index
-          .replace(/<title>[^<]*<\/title>/, '<title>404 · Ikhsan Abdillah</title>')
           .replace(/\s*<link rel="(?:canonical|alternate)"[^>]*>/g, '')
           .replace('<meta charset="UTF-8" />', '<meta charset="UTF-8" />\n    <meta name="robots" content="noindex" />'),
       )
