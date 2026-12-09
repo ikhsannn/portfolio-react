@@ -1,19 +1,20 @@
 import Section from '../components/Section.jsx'
 import SectionTitle from '../components/SectionTitle.jsx'
 import Reveal from '../components/Reveal.jsx'
-import { skillGroups } from '../data/site.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 export default function Skills() {
+  const { t, site } = useLang()
   return (
     <Section id="skills">
       <SectionTitle
-        eyebrow="Skills"
-        title="Tools and technologies I work with"
-        description="A practical stack for shipping complete products, from interface design to deployment."
+        eyebrow={t.skillsEyebrow}
+        title={t.skillsTitle}
+        description={t.skillsDesc}
       />
-      <div className="grid gap-6 lg:grid-cols-3">
-        {skillGroups.map((g, gi) => (
-          <Reveal key={g.title} delay={gi * 100} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+      <div className="grid gap-6 md:grid-cols-2">
+        {site.skillGroups.map((g, gi) => (
+          <Reveal key={g.icon} delay={(gi % 2) * 100} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
             <h3 className="mb-5 flex items-center gap-2.5 text-lg font-medium">
               <i className={`bi ${g.icon} w-5 text-lg leading-5 text-slate-400 dark:text-slate-500`} aria-hidden="true" />
               {g.title}

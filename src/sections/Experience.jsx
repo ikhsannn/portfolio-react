@@ -1,7 +1,7 @@
 import Section from '../components/Section.jsx'
 import SectionTitle from '../components/SectionTitle.jsx'
 import Reveal from '../components/Reveal.jsx'
-import { experience, education, organization } from '../data/site.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 function TimelineItem({ item, current }) {
   return (
@@ -46,20 +46,22 @@ function Block({ title, icon, items, highlightFirst }) {
 }
 
 export default function Experience() {
+  const { t, site } = useLang()
+  const { experience, education, organization } = site
   return (
     <Section id="experience">
       <SectionTitle
-        eyebrow="Experience"
-        title="Where I have worked and studied"
-        description="More than five years of building, shipping, and maintaining production web applications."
+        eyebrow={t.expEyebrow}
+        title={t.expTitle}
+        description={t.expDesc}
       />
       <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
         <Reveal delay={100}>
-          <Block title="Professional experience" icon="bi-briefcase" items={experience} highlightFirst />
+          <Block title={t.expPro} icon="bi-briefcase" items={experience} highlightFirst />
         </Reveal>
         <Reveal delay={200} className="space-y-6">
-          <Block title="Education" icon="bi-mortarboard" items={education} />
-          <Block title="Organization" icon="bi-people" items={organization} />
+          <Block title={t.expEdu} icon="bi-mortarboard" items={education} />
+          <Block title={t.expOrg} icon="bi-people" items={organization} />
         </Reveal>
       </div>
     </Section>

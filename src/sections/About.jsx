@@ -2,14 +2,16 @@ import Section from '../components/Section.jsx'
 import SectionTitle from '../components/SectionTitle.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { btnPrimary } from '../components/buttons.js'
-import { about, certificationsUrl } from '../data/site.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 export default function About() {
+  const { t, site } = useLang()
+  const { about, certificationsUrl } = site
   return (
     <Section id="about" muted>
       <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 xl:gap-24">
         <div>
-          <SectionTitle eyebrow="About me" title={about.headline} />
+          <SectionTitle eyebrow={t.aboutEyebrow} title={about.headline} />
           <Reveal delay={100} className="-mt-4 max-w-3xl space-y-5 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
             {about.paragraphs.map((p) => (
               <p key={p}>{p}</p>
@@ -18,7 +20,7 @@ export default function About() {
           </Reveal>
           <Reveal delay={150} className="mt-8 flex flex-wrap items-center gap-6">
             <a href={about.cv} target="_blank" rel="noreferrer" className={btnPrimary}>
-              <i className="bi bi-file-earmark-arrow-down" /> Download CV
+              <i className="bi bi-file-earmark-arrow-down" /> {t.downloadCv}
             </a>
             <a
               href={certificationsUrl}
@@ -26,7 +28,7 @@ export default function About() {
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 underline-offset-4 transition-colors duration-150 hover:text-slate-900 hover:underline dark:text-slate-300 dark:hover:text-slate-50"
             >
-              View certifications <i className="bi bi-arrow-up-right" />
+              {t.viewCerts} <i className="bi bi-arrow-up-right" />
             </a>
           </Reveal>
         </div>

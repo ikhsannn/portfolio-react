@@ -1,4 +1,11 @@
 // Semua konten teks portofolio ada di sini, jadi gampang diedit tanpa nyentuh komponen.
+// Versi Bahasa Indonesia ada di site.id.js (cukup ganti teksnya, ikon & link ikut dari file ini).
+
+import { projects } from './projects.js'
+
+// Jumlah project & klien dihitung otomatis dari projects.js, jadi nggak perlu update manual
+export const projectCount = projects.length
+export const clientCount = new Set(projects.map((p) => p.client)).size
 
 export const navItems = [
   { href: '#about', label: 'About' },
@@ -24,8 +31,8 @@ export const hero = {
   photo: '/assets/img/ikhsan2.webp',
   stats: [
     { value: '5+', label: 'Years of experience' },
-    { value: '11', label: 'Projects delivered' },
-    { value: '9', label: 'Clients served' },
+    { value: String(projectCount), label: 'Projects delivered' },
+    { value: String(clientCount), label: 'Clients served' },
   ],
 }
 
@@ -131,6 +138,14 @@ export const skillGroups = [
     ],
   },
   {
+    title: 'Database',
+    icon: 'bi-database',
+    items: [
+      { name: 'MySQL', icon: s('logo-mysql.svg') },
+      { name: 'PostgreSQL', icon: s('logo-postgresql.svg') },
+    ],
+  },
+  {
     title: 'Tools & Design',
     icon: 'bi-tools',
     items: [
@@ -211,6 +226,8 @@ export const contact = {
   email: 'abdillahikhsan34@gmail.com',
   phone: '+62 896 0392 8198',
   phoneHref: 'tel:+6289603928198',
+  whatsapp: '6289603928198',
+  whatsappText: 'Hi Ikhsan, I came across your portfolio and would like to talk about a project.',
   location: 'Jakarta, Indonesia',
   socials: [
     { icon: 'bi-linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/ikhsannnn/' },

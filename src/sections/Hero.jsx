@@ -3,9 +3,11 @@ import Reveal from '../components/Reveal.jsx'
 import useTyped from '../hooks/useTyped.js'
 import { btnPrimary, btnSecondary } from '../components/buttons.js'
 import { container } from '../components/container.js'
-import { hero, contact } from '../data/site.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 export default function Hero() {
+  const { t, site } = useLang()
+  const { hero, contact } = site
   const typed = useTyped(hero.typed)
 
   return (
@@ -33,10 +35,10 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link to={{ hash: '#projects' }} className={btnPrimary}>
-              View my work <i className="bi bi-arrow-right" />
+              {t.viewWork} <i className="bi bi-arrow-right" />
             </Link>
             <Link to={{ hash: '#contact' }} className={btnSecondary}>
-              Get in touch
+              {t.getInTouch}
             </Link>
           </div>
 

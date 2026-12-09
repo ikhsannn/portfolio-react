@@ -1,7 +1,9 @@
 import { useEffect } from 'react'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 // Popup preview gambar (pengganti GLightbox)
 export default function Lightbox({ images, index, onClose, onChange }) {
+  const { t } = useLang()
   const open = index !== null && index !== undefined
 
   useEffect(() => {
@@ -31,7 +33,7 @@ export default function Lightbox({ images, index, onClose, onChange }) {
     >
       <button
         type="button"
-        aria-label="Close"
+        aria-label={t.close}
         className="absolute top-4 right-4 text-4xl text-white/80 hover:text-white"
         onClick={onClose}
       >
@@ -42,7 +44,7 @@ export default function Lightbox({ images, index, onClose, onChange }) {
         <>
           <button
             type="button"
-            aria-label="Previous"
+            aria-label={t.prev}
             className="absolute left-2 text-4xl text-white/70 hover:text-white sm:left-6"
             onClick={(e) => {
               e.stopPropagation()
@@ -53,7 +55,7 @@ export default function Lightbox({ images, index, onClose, onChange }) {
           </button>
           <button
             type="button"
-            aria-label="Next"
+            aria-label={t.next}
             className="absolute right-2 text-4xl text-white/70 hover:text-white sm:right-6"
             onClick={(e) => {
               e.stopPropagation()

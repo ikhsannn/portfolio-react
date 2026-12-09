@@ -5,6 +5,7 @@ import Footer from './Footer.jsx'
 import ScrollTop from './ScrollTop.jsx'
 import { navItems } from '../data/site.js'
 
+// id section sama untuk semua bahasa, jadi cukup ambil dari versi English
 const sectionIds = ['hero', ...navItems.map((n) => n.href.slice(1))]
 
 export default function Layout() {

@@ -6,7 +6,8 @@ import Reveal from '../components/Reveal.jsx'
 import Lightbox from '../components/Lightbox.jsx'
 import { container } from '../components/container.js'
 import NotFound from './NotFound.jsx'
-import { projects, getProject, categoryLabel } from '../data/projects.js'
+import { projects, getProject } from '../data/projects.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 function CaseBlock({ label, children }) {
   return (
@@ -20,30 +21,54 @@ function CaseBlock({ label, children }) {
   )
 }
 
+function NeighbourLink({ project, label, align }) {
+  const isPrev = align === 'left'
+  return (
+    <Link
+      to={`/projects/${project.slug}`}
+      className={`group flex items-center gap-5 ${isPrev ? '' : 'flex-row-reverse text-right sm:col-start-2'}`}
+    >
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-slate-300 dark:border-slate-700 text-xl transition-colors group-hover:border-slate-900 dark:group-hover:border-slate-400">
+        <i className={`bi ${isPrev ? 'bi-arrow-left' : 'bi-arrow-right'}`} />
+      </span>
+      <div className="min-w-0">
+        <p className="text-sm text-slate-500 dark:text-slate-400">{label}</p>
+        <p className="mt-1 text-xl font-medium text-slate-900 dark:text-slate-50 transition-colors group-hover:text-accent md:text-2xl">
+          {project.title}
+        </p>
+      </div>
+    </Link>
+  )
+}
+
 export default function ProjectDetail() {
   const { slug } = useParams()
-  const project = getProject(slug)
+  const { t, localize } = useLang()
+  const base = getProject(slug)
+  const project = base && localize(base)
+  const title = project?.title
   const [lightboxIndex, setLightboxIndex] = useState(null)
 
   useEffect(() => {
-    if (project) document.title = `${project.title} · Ikhsan Abdillah`
+    if (title) document.title = `${title} · Ikhsan Abdillah`
     return () => {
       document.title = 'Ikhsan Abdillah · Full-Stack Web Developer'
     }
-  }, [project])
+  }, [title])
 
   if (!project) return <NotFound />
 
-  const idx = projects.indexOf(project)
-  const next = projects[(idx + 1) % projects.length]
+  const idx = projects.indexOf(base)
+  const prev = localize(projects[(idx - 1 + projects.length) % projects.length])
+  const next = localize(projects[(idx + 1) % projects.length])
   const gallery = project.images.map((src, i) => ({ src, title: `${project.title} (${i + 1}/${project.images.length})` }))
 
   const info = [
-    { label: 'Client', value: project.client },
-    { label: 'Category', value: categoryLabel[project.category] },
-    { label: 'Year', value: project.year },
-    { label: 'Role', value: project.role },
-    { label: 'Visibility', value: project.visibility },
+    { label: t.client, value: project.client },
+    { label: t.category, value: t.categories[project.category] },
+    { label: t.year, value: project.year },
+    { label: t.role, value: project.role },
+    { label: t.visibility, value: t.visibilityValue[project.visibility] ?? project.visibility },
   ]
 
   return (
@@ -54,10 +79,10 @@ export default function ProjectDetail() {
             to={{ pathname: '/', hash: '#projects' }}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400 transition-colors hover:text-slate-900 dark:hover:text-slate-50"
           >
-            <i className="bi bi-arrow-left" /> All projects
+            <i className="bi bi-arrow-left" /> {t.allProjects}
           </Link>
           <p className="mt-8 font-mono text-[13px] text-slate-500 dark:text-slate-400">
-            {categoryLabel[project.category]}
+            {t.categories[project.category]}
           </p>
           <h1 className="mt-3 max-w-4xl text-4xl leading-tight font-semibold tracking-tight text-balance md:text-5xl">
             {project.title}
@@ -82,9 +107,9 @@ export default function ProjectDetail() {
                       type="button"
                       className="block w-full cursor-zoom-in overflow-hidden rounded-2xl"
                       onClick={() => setLightboxIndex(i)}
-                      aria-label="Enlarge screenshot"
+                      aria-label={t.enlarge}
                     >
-                      <img src={src} alt={`${project.title} screenshot ${i + 1}`} className="w-full" />
+                      <img src={src} alt={`${project.title} ${t.screenshot} ${i + 1}`} className="w-full" />
                     </button>
                   </SwiperSlide>
                 ))}
@@ -92,15 +117,15 @@ export default function ProjectDetail() {
             </Reveal>
 
             <Reveal delay={100} className="mt-14 max-w-4xl space-y-10">
-              <CaseBlock label="Overview">{project.overview}</CaseBlock>
-              <CaseBlock label="The Challenge">{project.challenge}</CaseBlock>
-              <CaseBlock label="My Solution">{project.solution}</CaseBlock>
+              <CaseBlock label={t.overview}>{project.overview}</CaseBlock>
+              <CaseBlock label={t.challenge}>{project.challenge}</CaseBlock>
+              <CaseBlock label={t.solution}>{project.solution}</CaseBlock>
             </Reveal>
           </div>
 
           <Reveal delay={200} className="self-start lg:sticky lg:top-28">
             <aside className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 p-6">
-              <h3 className="mb-4 text-base font-medium">Project details</h3>
+              <h3 className="mb-4 text-base font-medium">{t.projectDetails}</h3>
               <dl className="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
                 {info.map((row) => (
                   <div key={row.label} className="flex justify-between gap-4 py-3">
@@ -109,7 +134,7 @@ export default function ProjectDetail() {
                   </div>
                 ))}
               </dl>
-              <p className="mt-5 mb-2.5 text-sm text-slate-500 dark:text-slate-400">Tech stack</p>
+              <p className="mt-5 mb-2.5 text-sm text-slate-500 dark:text-slate-400">{t.techStack}</p>
               <ul className="flex flex-wrap gap-1.5">
                 {project.stack.map((t) => (
                   <li key={t} className="rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2 py-1 text-xs font-medium text-slate-700 dark:text-slate-300">
@@ -124,29 +149,20 @@ export default function ProjectDetail() {
                   rel="noreferrer"
                   className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent dark:bg-accent dark:hover:bg-accent-dark"
                 >
-                  {project.link.label} <i className="bi bi-arrow-up-right" />
+                  {t.visitLive} <i className="bi bi-arrow-up-right" />
                 </a>
               ) : (
                 <p className="mt-6 flex items-center justify-center gap-2 rounded-full border border-dashed border-slate-300 dark:border-slate-700 px-6 py-3 text-sm font-medium text-slate-500 dark:text-slate-400">
-                  <i className="bi bi-lock" /> Private client project
+                  <i className="bi bi-lock" /> {t.privateProject}
                 </p>
               )}
             </aside>
           </Reveal>
         </div>
 
-        <Reveal className="mt-20 border-t border-slate-200 dark:border-slate-800 pt-10">
-          <Link to={`/projects/${next.slug}`} className="group flex items-center justify-between gap-6">
-            <div>
-              <p className="text-sm text-slate-500 dark:text-slate-400">Next project</p>
-              <p className="mt-1 text-2xl font-medium text-slate-900 dark:text-slate-50 transition-colors group-hover:text-accent md:text-3xl">
-                {next.title}
-              </p>
-            </div>
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-slate-300 dark:border-slate-700 text-xl transition-colors group-hover:border-slate-900 dark:group-hover:border-slate-400">
-              <i className="bi bi-arrow-right" />
-            </span>
-          </Link>
+        <Reveal className="mt-20 grid gap-8 border-t border-slate-200 dark:border-slate-800 pt-10 sm:grid-cols-2">
+          <NeighbourLink project={prev} label={t.prevProject} align="left" />
+          <NeighbourLink project={next} label={t.nextProject} align="right" />
         </Reveal>
       </div>
 

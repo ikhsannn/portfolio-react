@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { navItems, about } from '../data/site.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
 import { container } from './container.js'
 import useTheme from '../hooks/useTheme.js'
 
@@ -9,6 +9,8 @@ export default function Navbar({ activeSection }) {
   const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
   const { theme, toggle } = useTheme()
+  const { lang, toggle: toggleLang, t, site } = useLang()
+  const { navItems, about } = site
   const isDark = theme === 'dark'
   const onHome = pathname === '/'
 
@@ -69,11 +71,20 @@ export default function Navbar({ activeSection }) {
           <button
             type="button"
             onClick={toggle}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={isDark ? 'Light mode' : 'Dark mode'}
+            aria-label={isDark ? t.switchLight : t.switchDark}
+            title={isDark ? t.lightMode : t.darkMode}
             className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-[10px] border border-slate-200 bg-white text-lg text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:text-white"
           >
             <i className={`bi ${isDark ? 'bi-sun' : 'bi-moon-stars'}`} />
+          </button>
+          <button
+            type="button"
+            onClick={toggleLang}
+            aria-label={t.switchLang}
+            title={t.switchLang}
+            className="flex h-10 min-w-10 cursor-pointer items-center justify-center rounded-[10px] border border-slate-200 bg-white px-2.5 font-mono text-[13px] font-medium text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:text-white"
+          >
+            {lang === 'en' ? 'ID' : 'EN'}
           </button>
           <a
             href={about.cv}
@@ -81,11 +92,11 @@ export default function Navbar({ activeSection }) {
             rel="noreferrer"
             className="hidden h-10 items-center gap-2 rounded-[10px] bg-slate-900 px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-slate-700 dark:bg-slate-50 dark:text-slate-900 dark:hover:bg-slate-200 sm:inline-flex"
           >
-            <i className="bi bi-download" /> Resume
+            <i className="bi bi-download" /> {t.resume}
           </a>
           <button
             type="button"
-            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-label={open ? t.closeMenu : t.openMenu}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
             className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xl text-slate-800 dark:text-slate-200 lg:hidden"
@@ -117,7 +128,7 @@ export default function Navbar({ activeSection }) {
             rel="noreferrer"
             className="mt-4 flex h-11 items-center justify-center gap-2 rounded-[10px] bg-slate-900 px-4 text-sm font-medium text-white dark:bg-slate-50 dark:text-slate-900"
           >
-            <i className="bi bi-download" /> Download Resume
+            <i className="bi bi-download" /> {t.downloadResume}
           </a>
         </nav>
       </div>

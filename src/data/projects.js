@@ -1,18 +1,8 @@
 // Data semua project. Tambah / edit project cukup di file ini.
 // `featured: true` menampilkan project sebagai kartu besar di baris teratas.
 
-export const projectFilters = [
-  { key: 'all', label: 'All' },
-  { key: 'web', label: 'Web Development' },
-  { key: 'software', label: 'Software Development' },
-  { key: 'design', label: 'UI/UX Design' },
-]
-
-export const categoryLabel = {
-  web: 'Web Development',
-  software: 'Software Development',
-  design: 'UI/UX Design',
-}
+// Label kategori (EN/ID) ada di src/i18n/ui.js
+export const projectFilters = ['all', 'web', 'software', 'design']
 
 const img = (folder, count) =>
   Array.from({ length: count }, (_, i) => `/assets/img/portfolio/${folder}/${folder}-${i + 1}.webp`)
@@ -37,7 +27,7 @@ export const projects = [
       'The company needed a fast, reliable, and fully responsive platform for its corporate offering. The key challenge was turning a polished visual design into a high-performance application with short load times and consistent behaviour across devices.',
     solution:
       'I owned the build end to end, from project structure and database design to dynamic frontend components. Clean coding standards and performance tuning resulted in a responsive platform that meets modern enterprise expectations.',
-    link: { url: 'https://sdi.net.id/', label: 'Visit Live Site' },
+    link: { url: 'https://sdi.net.id/' },
   },
   {
     slug: 'asset-system',
@@ -58,7 +48,7 @@ export const projects = [
       'Asset tracking was manual, so identifying items and checking their status was slow and error-prone. Without a central system it was hard to keep an accurate master list or follow assets as they moved between units and rooms.',
     solution:
       'I built a QR code inventory system for fast identification and digital labelling, plus an Asset Movement Tracking module that records every relocation between units and rooms. A full change log for every status update gives the institution a reliable audit trail.',
-    link: { url: 'https://kampusasset.id/', label: 'Visit Live Site' },
+    link: { url: 'https://kampusasset.id/' },
   },
   {
     slug: 'zetta',
@@ -78,7 +68,7 @@ export const projects = [
       'Zetta-Net needed a site that was both professional and functional: one that explained complex service packages clearly, built trust with prospects, and replaced a manual pre-survey request process.',
     solution:
       'I built zetta.net.id from scratch with a clear user flow from browsing packages to submitting a pre-survey form, integrated directly with the backend. Lead intake became faster and far more structured.',
-    link: { url: 'https://zetta.net.id/', label: 'Visit Live Site' },
+    link: { url: 'https://zetta.net.id/' },
   },
   {
     slug: 'asiagate',
@@ -98,7 +88,7 @@ export const projects = [
       'The previous website was outdated, hard to update, and not mobile-friendly, which limited its ability to win corporate clients.',
     solution:
       'I designed and developed a new site from scratch with CodeIgniter 3, focusing on clean design, intuitive navigation, and fast performance. The fully responsive layout works well from desktop to mobile and makes it easy for prospects to get in touch.',
-    link: { url: 'https://www.asiagate.co.id/', label: 'Visit Live Site' },
+    link: { url: 'https://www.asiagate.co.id/' },
   },
   {
     slug: 'lovo',
@@ -108,7 +98,7 @@ export const projects = [
     client: 'Lovo Agency',
     year: '2025',
     role: 'Frontend Developer',
-    stack: ['Codeigniter', 'Bootstrap', 'MySQL'],
+    stack: ['CodeIgniter', 'Bootstrap', 'MySQL'],
     visibility: 'Private',
     summary: 'Playful, animation-rich company profile that brings a 3D brand design to the web',
     images: img('lovo', 4),
@@ -257,8 +247,8 @@ export const projects = [
     challenge:
       'Manual meeting room booking often leads to schedule conflicts (double booking), difficulty in finding available rooms in real-time, and a lack of a clear audit trail regarding who used the room.',
     solution:
-      'I built the "MeetingHub" portal, which allows users to book rooms quickly, automatically synchronizes schedules across divisions, and features a management access portal (as seen on the login form) to monitor and manage meeting facilities centrally and efficiently.',
-    link: { url: 'https://bookroom.sdi.net.id/', label: 'Visit Live Site' },
+      'I built the MeetingHub portal, which allows users to book rooms quickly, automatically synchronizes schedules across divisions, and provides a management portal to monitor and manage meeting facilities centrally and efficiently.',
+    link: { url: 'https://bookroom.sdi.net.id/' },
   },
   {
     slug: 'zflow',

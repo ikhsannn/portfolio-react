@@ -4,13 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ikhsan Abdillah · Full-Stack Web Developer</title>
-    <meta name="description" content="Ikhsan Abdillah, Full-Stack Web Developer in Jakarta." />
+    <meta name="description" content="Ikhsan Abdillah is a full-stack web developer in Jakarta with 5+ years of experience building fast, reliable web applications with Laravel, CodeIgniter, and modern frontend tools." />
+    <link rel="canonical" href="__SITE_URL__/" />
     <meta name="theme-color" content="#ffffff" />
 
-    <!-- Pasang tema sebelum halaman tampil, biar nggak "kedip" putih saat mode gelap -->
+    <!-- Pasang tema & bahasa sebelum halaman tampil, biar nggak "kedip" putih saat mode gelap -->
     <script>
       (function () {
         try {
+          var lang = localStorage.getItem('lang') || ((navigator.language || '').toLowerCase().indexOf('id') === 0 ? 'id' : 'en')
+          document.documentElement.lang = lang === 'id' ? 'id' : 'en'
           var saved = localStorage.getItem('theme')
           var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
           if (dark) {
@@ -32,7 +35,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SANSITE · Ikhsan Abdillah" />
     <meta property="og:title" content="Ikhsan Abdillah · Full-Stack Web Developer" />
-    <meta property="og:description" content="Full-Stack Web Developer in Jakarta." />
+    <meta property="og:description" content="Ikhsan Abdillah is a full-stack web developer in Jakarta with 5+ years of experience building fast, reliable web applications with Laravel, CodeIgniter, and modern frontend tools." />
     <meta property="og:url" content="__SITE_URL__/" />
     <meta property="og:image" content="__SITE_URL__/assets/img/og-thumb.png" />
     <meta property="og:image:type" content="image/png" />
@@ -41,8 +44,30 @@
     <meta property="og:image:alt" content="SANSITE logo" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Ikhsan Abdillah · Full-Stack Web Developer" />
-    <meta name="twitter:description" content="Full-Stack Web Developer in Jakarta." />
+    <meta name="twitter:description" content="Ikhsan Abdillah is a full-stack web developer in Jakarta with 5+ years of experience building fast, reliable web applications with Laravel, CodeIgniter, and modern frontend tools." />
     <meta name="twitter:image" content="__SITE_URL__/assets/img/og-thumb.png" />
+
+    <!-- Data terstruktur untuk Google (profil orang di hasil pencarian) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ikhsan Abdillah",
+        "jobTitle": "Full-Stack Web Developer",
+        "url": "__SITE_URL__/",
+        "image": "__SITE_URL__/assets/img/ikhsan2.webp",
+        "email": "mailto:abdillahikhsan34@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Jakarta", "addressCountry": "ID" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universitas Indraprasta PGRI" },
+        "worksFor": { "@type": "Organization", "name": "PT Sumber Data Indonesia" },
+        "knowsAbout": ["PHP", "Laravel", "CodeIgniter", "Golang", "Java", "JavaScript", "Tailwind CSS", "MySQL", "PostgreSQL", "UI/UX Design"],
+        "sameAs": [
+          "https://www.linkedin.com/in/ikhsannnn/",
+          "https://github.com/ikhsannn",
+          "https://www.instagram.com/iamikhsannn/"
+        ]
+      }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom'
 import Section from '../components/Section.jsx'
 import SectionTitle from '../components/SectionTitle.jsx'
 import Reveal from '../components/Reveal.jsx'
-import { projects, projectFilters, categoryLabel } from '../data/projects.js'
+import { projects, projectFilters } from '../data/projects.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 export function ProjectCard({ p, featured = false }) {
+  const { t } = useLang()
   return (
     <Link
       to={`/projects/${p.slug}`}
@@ -22,11 +24,11 @@ export function ProjectCard({ p, featured = false }) {
       <div className={`flex flex-1 flex-col ${featured ? 'p-6 sm:p-7' : 'p-5'}`}>
         <div className="flex items-start justify-between gap-3">
           <p className="font-mono text-xs text-slate-500 tabular-nums dark:text-slate-400">
-            {categoryLabel[p.category]}
+            {t.categories[p.category]}
           </p>
           {p.link && (
             <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Live
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> {t.live}
             </span>
           )}
         </div>
@@ -56,32 +58,34 @@ export function ProjectCard({ p, featured = false }) {
 }
 
 export default function Projects() {
+  const { t, localize } = useLang()
   const [filter, setFilter] = useState('all')
   const [featured, rest] = useMemo(() => {
-    const visible = filter === 'all' ? projects : projects.filter((p) => p.category === filter)
+    const all = projects.map(localize)
+    const visible = filter === 'all' ? all : all.filter((p) => p.category === filter)
     return [visible.filter((p) => p.featured), visible.filter((p) => !p.featured)]
-  }, [filter])
+  }, [filter, localize])
 
   return (
     <Section id="projects" muted>
       <SectionTitle
-        eyebrow="Selected work"
-        title="Projects I have built"
-        description="Web platforms, desktop software, and interface design for companies, schools, and public institutions."
+        eyebrow={t.projEyebrow}
+        title={t.projTitle}
+        description={t.projDesc}
       />
       <Reveal delay={100} className="-mt-4 mb-10 overflow-x-auto pb-1">
         <div className="inline-flex gap-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1">
           {projectFilters.map((f) => (
             <button
-              key={f.key}
+              key={f}
               type="button"
-              onClick={() => setFilter(f.key)}
-              aria-pressed={filter === f.key}
+              onClick={() => setFilter(f)}
+              aria-pressed={filter === f}
               className={`h-9 cursor-pointer rounded-lg px-4 text-sm font-medium whitespace-nowrap transition-colors duration-150 ${
-                filter === f.key ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-50'
+                filter === f ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-50'
               }`}
             >
-              {f.label}
+              {t.categories[f]}
             </button>
           ))}
         </div>

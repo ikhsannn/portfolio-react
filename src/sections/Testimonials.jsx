@@ -3,12 +3,13 @@ import { Autoplay, Pagination } from 'swiper/modules'
 import Section from '../components/Section.jsx'
 import SectionTitle from '../components/SectionTitle.jsx'
 import Reveal from '../components/Reveal.jsx'
-import { testimonials } from '../data/site.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 export default function Testimonials() {
+  const { t: ui, site } = useLang()
   return (
     <Section id="testimonials">
-      <SectionTitle eyebrow="Testimonials" title="What clients say" center />
+      <SectionTitle eyebrow={ui.testiEyebrow} title={ui.testiTitle} center />
       <Reveal delay={100}>
         <Swiper
           modules={[Autoplay, Pagination]}
@@ -23,7 +24,7 @@ export default function Testimonials() {
             1700: { slidesPerView: 4, spaceBetween: 24 },
           }}
         >
-          {testimonials.map((t) => (
+          {site.testimonials.map((t) => (
             <SwiperSlide key={t.name}>
               <figure className="flex h-full flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 p-6">
                 <i className="bi bi-quote text-3xl leading-none text-slate-300 dark:text-slate-600" aria-hidden="true" />

@@ -1,16 +1,17 @@
 import Section from '../components/Section.jsx'
 import SectionTitle from '../components/SectionTitle.jsx'
 import Reveal from '../components/Reveal.jsx'
-import { services } from '../data/site.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 export default function Services() {
+  const { t, site } = useLang()
   return (
     <Section id="services" muted>
-      <SectionTitle eyebrow="Services" title="How I can help" />
+      <SectionTitle eyebrow={t.servicesEyebrow} title={t.servicesTitle} />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {services.map((s, i) => (
+        {site.services.map((s, i) => (
           <Reveal
-            key={s.title}
+            key={s.icon}
             delay={i * 80}
             className="h-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6"
           >
