@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Section from '../components/Section.jsx'
 import SectionTitle from '../components/SectionTitle.jsx'
@@ -18,6 +18,7 @@ export function ProjectCard({ p, featured = false }) {
           src={p.thumbnail}
           alt={p.title}
           loading="lazy"
+          decoding="async"
           className="block h-auto w-full"
         />
       </div>
@@ -57,14 +58,117 @@ export function ProjectCard({ p, featured = false }) {
   )
 }
 
+// true kalau layar selebar HP (di bawah breakpoint `sm` Tailwind = 640px)
+function useIsMobile() {
+  const query = '(max-width: 639px)'
+  const [mobile, setMobile] = useState(() => window.matchMedia(query).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const onChange = () => setMobile(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+  return mobile
+}
+
+// Versi HP: kartu digeser ke samping (scroll-snap bawaan browser, tanpa library),
+// kartu berikutnya sedikit kelihatan di kanan sebagai tanda bisa digeser.
+function ProjectCarousel({ items, resetKey }) {
+  const { t } = useLang()
+  const track = useRef(null)
+  const [active, setActive] = useState(0)
+
+  // Kembali ke kartu pertama saat filter diganti
+  useEffect(() => {
+    track.current?.scrollTo({ left: 0 })
+    setActive(0)
+  }, [resetKey])
+
+  const step = () => {
+    const el = track.current
+    const first = el?.firstElementChild
+    if (!first) return 1
+    return first.getBoundingClientRect().width + parseFloat(getComputedStyle(el).columnGap || 0)
+  }
+  const onScroll = () => {
+    const el = track.current
+    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4
+    setActive(atEnd ? items.length - 1 : Math.round(el.scrollLeft / step()))
+  }
+  const go = (i) => {
+    const target = Math.max(0, Math.min(items.length - 1, i))
+    track.current?.scrollTo({ left: target * step(), behavior: 'smooth' })
+  }
+
+  const arrow =
+    'flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 transition-[opacity,border-color] duration-150 hover:border-slate-900 dark:hover:border-slate-400 disabled:cursor-default disabled:opacity-40 disabled:hover:border-slate-300 dark:disabled:hover:border-slate-700'
+
+  return (
+    <Reveal>
+      <div
+        ref={track}
+        onScroll={onScroll}
+        className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={t.projTitle}
+      >
+        {items.map((p, i) => (
+          <div
+            key={p.slug}
+            className="w-[86%] shrink-0 snap-start"
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} / ${items.length}`}
+          >
+            <ProjectCard p={p} />
+          </div>
+        ))}
+      </div>
+
+      {items.length > 1 && (
+        <div className="mt-6 flex items-center gap-4">
+          <p className="font-mono text-sm text-slate-500 tabular-nums dark:text-slate-400" aria-live="polite">
+            <span className="text-slate-900 dark:text-slate-50">{String(active + 1).padStart(2, '0')}</span>
+            {' / '}
+            {String(items.length).padStart(2, '0')}
+          </p>
+          <div className="h-0.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+            <div
+              className="h-full rounded-full bg-accent transition-[width] duration-300"
+              style={{ width: `${((active + 1) / items.length) * 100}%` }}
+            />
+          </div>
+          <div className="flex gap-2">
+            <button type="button" className={arrow} onClick={() => go(active - 1)} disabled={active === 0} aria-label={t.prevSlide}>
+              <i className="bi bi-arrow-left" />
+            </button>
+            <button
+              type="button"
+              className={arrow}
+              onClick={() => go(active + 1)}
+              disabled={active === items.length - 1}
+              aria-label={t.nextSlide}
+            >
+              <i className="bi bi-arrow-right" />
+            </button>
+          </div>
+        </div>
+      )}
+    </Reveal>
+  )
+}
+
 export default function Projects() {
   const { t, localize } = useLang()
+  const isMobile = useIsMobile()
   const [filter, setFilter] = useState('all')
   const [featured, rest] = useMemo(() => {
     const all = projects.map(localize)
     const visible = filter === 'all' ? all : all.filter((p) => p.category === filter)
     return [visible.filter((p) => p.featured), visible.filter((p) => !p.featured)]
   }, [filter, localize])
+  const mobileItems = useMemo(() => [...featured, ...rest], [featured, rest])
 
   return (
     <Section id="projects" muted>
@@ -91,23 +195,29 @@ export default function Projects() {
         </div>
       </Reveal>
 
-      {featured.length > 0 && (
-        <div className={`mb-6 grid gap-6 ${featured.length > 1 ? 'md:grid-cols-2' : ''}`}>
-          {featured.map((p, i) => (
-            <Reveal key={p.slug} delay={i * 80}>
-              <ProjectCard p={p} featured />
-            </Reveal>
-          ))}
-        </div>
-      )}
+      {isMobile ? (
+        <ProjectCarousel items={mobileItems} resetKey={filter} />
+      ) : (
+        <>
+          {featured.length > 0 && (
+            <div className={`mb-6 grid gap-6 ${featured.length > 1 ? 'md:grid-cols-2' : ''}`}>
+              {featured.map((p, i) => (
+                <Reveal key={p.slug} delay={i * 80}>
+                  <ProjectCard p={p} featured />
+                </Reveal>
+              ))}
+            </div>
+          )}
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-        {rest.map((p, i) => (
-          <Reveal key={p.slug} delay={(i % 4) * 80}>
-            <ProjectCard p={p} />
-          </Reveal>
-        ))}
-      </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+            {rest.map((p, i) => (
+              <Reveal key={p.slug} delay={(i % 4) * 80}>
+                <ProjectCard p={p} />
+              </Reveal>
+            ))}
+          </div>
+        </>
+      )}
     </Section>
   )
 }

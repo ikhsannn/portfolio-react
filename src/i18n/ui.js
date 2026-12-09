@@ -21,6 +21,8 @@ export const ui = {
     projTitle: 'Projects I have built',
     projDesc: 'Web platforms, desktop software, and interface design for companies, schools, and public institutions.',
     live: 'Live',
+    prevSlide: 'Previous project',
+    nextSlide: 'Next project',
     categories: { all: 'All', web: 'Web Development', software: 'Software Development', design: 'UI/UX Design' },
 
     skillsEyebrow: 'Skills',
@@ -101,6 +103,8 @@ export const ui = {
     projTitle: 'Proyek yang pernah saya bangun',
     projDesc: 'Platform web, software desktop, dan desain antarmuka untuk perusahaan, sekolah, dan institusi publik.',
     live: 'Live',
+    prevSlide: 'Proyek sebelumnya',
+    nextSlide: 'Proyek berikutnya',
     categories: { all: 'Semua', web: 'Pengembangan Web', software: 'Pengembangan Software', design: 'Desain UI/UX' },
 
     skillsEyebrow: 'Keahlian',

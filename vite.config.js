@@ -93,9 +93,52 @@ function seoPages(url) {
           html = setMeta(html, 'twitter:title', title)
           html = setMeta(html, 'twitter:description', p.summary)
           html = setMeta(html, 'twitter:image', image)
+          // Data terstruktur per project: karya (CreativeWork) + jalur breadcrumb Beranda > Proyek > Judul
+          if (url) {
+            const pageUrl = pageHref(url, lang, `/projects/${p.slug}`)
+            const home = pageHref(url, lang, '/')
+            const ld = [
+              {
+                '@context': 'https://schema.org',
+                '@type': 'CreativeWork',
+                name: p.title,
+                description: p.summary,
+                url: pageUrl,
+                image: `${url}${p.thumbnail}`,
+                inLanguage: lang,
+                dateCreated: p.year,
+                keywords: p.stack.join(', '),
+                creator: { '@type': 'Person', name: 'Ikhsan Abdillah', url: `${url}/` },
+                ...(p.client ? { sourceOrganization: { '@type': 'Organization', name: p.client } } : {}),
+                ...(p.link ? { sameAs: p.link.url } : {}),
+              },
+              {
+                '@context': 'https://schema.org',
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'Ikhsan Abdillah', item: home },
+                  { '@type': 'ListItem', position: 2, name: lang === 'id' ? 'Proyek' : 'Projects', item: `${home}#projects` },
+                  { '@type': 'ListItem', position: 3, name: p.title, item: pageUrl },
+                ],
+              },
+            ]
+            const json = JSON.stringify(ld).replaceAll('<', '\\u003c')
+            html = html.replace('</head>', `    <script type="application/ld+json">${json}</script>\n  </head>`)
+          }
           write(`${lang === 'id' ? 'id/' : ''}projects/${p.slug}.html`, html)
         }
       }
+
+      // Halaman 404 asli: Vercel menampilkannya dengan status 404 untuk alamat yang tidak ada,
+      // jadi Google tidak mengindeks halaman "tidak ditemukan" sebagai halaman biasa.
+      // Isinya tetap aplikasi React, yang lalu menampilkan komponen NotFound.
+      write(
+        '404.html',
+        index
+          .replace(/<title>[^<]*<\/title>/, '<title>404 · Ikhsan Abdillah</title>')
+          .replace(/\s*<link rel="(?:canonical|alternate)"[^>]*>/g, '')
+          .replace('<meta charset="UTF-8" />', '<meta charset="UTF-8" />\n    <meta name="robots" content="noindex" />'),
+      )
 
       // sitemap butuh URL lengkap, jadi hanya dibuat kalau alamat website diketahui
       const robots = ['User-agent: *', 'Allow: /']

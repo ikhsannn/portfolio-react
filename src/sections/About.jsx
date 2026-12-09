@@ -3,6 +3,7 @@ import SectionTitle from '../components/SectionTitle.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { btnPrimary } from '../components/buttons.js'
 import { useLang } from '../i18n/LanguageContext.jsx'
+import { track } from '@vercel/analytics'
 
 export default function About() {
   const { t, site } = useLang()
@@ -19,7 +20,7 @@ export default function About() {
             <p className="border-l-2 border-slate-300 pl-4 text-base text-slate-500 dark:border-slate-700 dark:text-slate-400">{about.objective}</p>
           </Reveal>
           <Reveal delay={150} className="mt-8 flex flex-wrap items-center gap-6">
-            <a href={about.cv} target="_blank" rel="noreferrer" className={btnPrimary}>
+            <a href={about.cv} target="_blank" rel="noreferrer" className={btnPrimary} onClick={() => track('cv_download')}>
               <i className="bi bi-file-earmark-arrow-down" /> {t.downloadCv}
             </a>
             <a

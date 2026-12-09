@@ -10,6 +10,7 @@ import { container } from '../components/container.js'
 import NotFound from './NotFound.jsx'
 import { projects, getProject } from '../data/projects.js'
 import { useLang } from '../i18n/LanguageContext.jsx'
+import { track } from '@vercel/analytics'
 
 function CaseBlock({ label, children }) {
   return (
@@ -112,7 +113,14 @@ export default function ProjectDetail() {
                       onClick={() => setLightboxIndex(i)}
                       aria-label={t.enlarge}
                     >
-                      <img src={src} alt={`${project.title} ${t.screenshot} ${i + 1}`} className="w-full" />
+                      <img
+                        src={src}
+                        alt={`${project.title} ${t.screenshot} ${i + 1}`}
+                        className="w-full"
+                        loading={i === 0 ? 'eager' : 'lazy'}
+                        fetchPriority={i === 0 ? 'high' : undefined}
+                        decoding="async"
+                      />
                     </button>
                   </SwiperSlide>
                 ))}
@@ -150,6 +158,7 @@ export default function ProjectDetail() {
                   href={project.link.url}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => track('visit_live', { project: project.slug })}
                   className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent dark:bg-accent dark:hover:bg-accent-dark"
                 >
                   {t.visitLive} <i className="bi bi-arrow-up-right" />

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Reveal from '../components/Reveal.jsx'
 import { container } from '../components/container.js'
 import { useLang } from '../i18n/LanguageContext.jsx'
+import { track } from '@vercel/analytics'
 
 const card = 'flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3'
 
@@ -31,6 +32,7 @@ export default function Contact() {
 
   // Banyak laptop nggak punya aplikasi email default, jadi sediakan tombol salin
   const copyEmail = async () => {
+    track('contact', { via: 'copy_email' })
     try {
       await navigator.clipboard.writeText(contact.email)
       setCopied(true)
@@ -54,12 +56,14 @@ export default function Contact() {
               href={waHref}
               target="_blank"
               rel="noreferrer"
+              onClick={() => track('contact', { via: 'whatsapp' })}
               className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-white px-5 text-sm font-medium text-slate-900 transition-[background-color,transform] duration-150 hover:bg-slate-200 active:scale-[0.98]"
             >
               <i className="bi bi-whatsapp" /> {t.whatsapp}
             </a>
             <a
               href={`mailto:${contact.email}`}
+              onClick={() => track('contact', { via: 'email' })}
               className="inline-flex h-11 items-center gap-2 rounded-[10px] border border-white/20 px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-white/10"
             >
               <i className="bi bi-envelope" /> {t.emailMe}
@@ -68,6 +72,7 @@ export default function Contact() {
               href={contact.socials[0].href}
               target="_blank"
               rel="noreferrer"
+              onClick={() => track('contact', { via: 'linkedin' })}
               className="inline-flex h-11 items-center gap-2 rounded-[10px] border border-white/20 px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-white/10"
             >
               <i className="bi bi-linkedin" /> {t.linkedin}
