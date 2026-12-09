@@ -46,8 +46,14 @@ function NeighbourLink({ project, label, align }) {
   )
 }
 
+// Pindah ke project lain (tombol sebelumnya/berikutnya) memakai halaman yang sama.
+// `key` memaksa halaman dibuat ulang, supaya slider mulai dari gambar pertama dan state lama tidak terbawa.
 export default function ProjectDetail() {
   const { slug } = useParams()
+  return <ProjectPage key={slug} slug={slug} />
+}
+
+function ProjectPage({ slug }) {
   const { t, to, localize } = useLang()
   const base = getProject(slug)
   const project = base && localize(base)
