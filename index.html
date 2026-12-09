@@ -6,14 +6,26 @@
     <title>Ikhsan Abdillah · Full-Stack Web Developer</title>
     <meta name="description" content="Ikhsan Abdillah is a full-stack web developer in Jakarta with 5+ years of experience building fast, reliable web applications with Laravel, CodeIgniter, and modern frontend tools." />
     <link rel="canonical" href="__SITE_URL__/" />
+    <!-- Versi bahasa lain dari halaman ini (Google memakai ini untuk hasil pencarian per bahasa) -->
+    <link rel="alternate" hreflang="en" href="__SITE_URL__/" />
+    <link rel="alternate" hreflang="id" href="__SITE_URL__/id" />
+    <link rel="alternate" hreflang="x-default" href="__SITE_URL__/" />
     <meta name="theme-color" content="#ffffff" />
 
     <!-- Pasang tema & bahasa sebelum halaman tampil, biar nggak "kedip" putih saat mode gelap -->
     <script>
       (function () {
         try {
-          var lang = localStorage.getItem('lang') || ((navigator.language || '').toLowerCase().indexOf('id') === 0 ? 'id' : 'en')
-          document.documentElement.lang = lang === 'id' ? 'id' : 'en'
+          // Bahasa diambil dari URL (/id/... = Indonesia). Kalau pengunjung pernah memilih Indonesia
+          // (atau browsernya berbahasa Indonesia), alamat diganti ke versi /id tanpa reload halaman.
+          var path = location.pathname
+          var isId = path === '/id' || path.indexOf('/id/') === 0
+          var pref = localStorage.getItem('lang') || ((navigator.language || '').toLowerCase().indexOf('id') === 0 ? 'id' : 'en')
+          if (!isId && pref === 'id') {
+            history.replaceState(null, '', '/id' + (path === '/' ? '' : path) + location.search + location.hash)
+            isId = true
+          }
+          document.documentElement.lang = isId ? 'id' : 'en'
           var saved = localStorage.getItem('theme')
           var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
           if (dark) {
@@ -33,6 +45,8 @@
     <!-- Preview saat link dibagikan (WhatsApp, LinkedIn, Facebook, X/Twitter, Telegram, dll).
          Gambar sengaja kecil (256x256, di bawah 300px) supaya WhatsApp menampilkan thumbnail kecil di samping, bukan gambar besar. -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="id_ID" />
     <meta property="og:site_name" content="SANSITE · Ikhsan Abdillah" />
     <meta property="og:title" content="Ikhsan Abdillah · Full-Stack Web Developer" />
     <meta property="og:description" content="Ikhsan Abdillah is a full-stack web developer in Jakarta with 5+ years of experience building fast, reliable web applications with Laravel, CodeIgniter, and modern frontend tools." />

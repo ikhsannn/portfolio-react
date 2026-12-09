@@ -25,9 +25,9 @@ export const hero = {
   greeting: "Hi, I'm",
   name: 'Ikhsan Abdillah',
   typed: ['Full-stack web developer', 'Software engineer', 'UI/UX designer'],
-  mainStack: 'PHP · Java · Golang',
+  mainStack: 'CodeIgniter · Laravel',
   description:
-    'I build fast, reliable web applications with Laravel, CodeIgniter, and modern frontend tools, helping businesses and institutions turn manual processes into clean digital products.',
+    'I build fast, reliable web applications with CodeIgniter, Laravel, and modern frontend tools, helping businesses and institutions turn manual processes into clean digital products.',
   photo: '/assets/img/ikhsan2.webp',
   stats: [
     { value: '5+', label: 'Years of experience' },

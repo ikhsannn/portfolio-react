@@ -23,7 +23,7 @@ export const hero = {
   availability: 'Terbuka untuk proyek freelance & posisi full-time',
   greeting: 'Halo, saya',
   description:
-    'Saya membangun aplikasi web yang cepat dan andal dengan Laravel, CodeIgniter, dan tools frontend modern, membantu bisnis dan institusi mengubah proses manual menjadi produk digital yang rapi.',
+    'Saya membangun aplikasi web yang cepat dan andal dengan CodeIgniter, Laravel, dan tools frontend modern, membantu bisnis dan institusi mengubah proses manual menjadi produk digital yang rapi.',
   stats: withText(en.hero.stats, [{ label: 'Tahun pengalaman' }, { label: 'Proyek selesai' }, { label: 'Klien dilayani' }]),
 }
 

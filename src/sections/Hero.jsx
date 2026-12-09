@@ -13,13 +13,13 @@ export default function Hero() {
   return (
     <section id="hero" className="flex items-center bg-white pt-32 pb-20 md:pt-36 md:pb-24 lg:min-h-[min(100svh,960px)] dark:bg-slate-950">
       <div className={`grid w-full items-center gap-16 lg:grid-cols-[1.15fr_0.85fr] ${container}`}>
-        <Reveal>
+        <Reveal className="@container">
           <p className="flex items-center gap-2 font-mono text-[13px] text-slate-500 dark:text-slate-400">
             <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
             {hero.availability}
           </p>
 
-          <h1 className="mt-6 text-5xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl 2xl:text-7xl">
+          <h1 className="mt-6 text-[clamp(2.75rem,6cqw,4.5rem)] leading-[1.05] font-semibold tracking-tight text-balance">
             {hero.greeting} {hero.name}
           </h1>
 

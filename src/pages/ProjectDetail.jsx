@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay, Pagination } from 'swiper/modules'
+import 'swiper/css'
+import 'swiper/css/pagination'
 import Reveal from '../components/Reveal.jsx'
 import Lightbox from '../components/Lightbox.jsx'
 import { container } from '../components/container.js'
@@ -22,10 +24,11 @@ function CaseBlock({ label, children }) {
 }
 
 function NeighbourLink({ project, label, align }) {
+  const { to } = useLang()
   const isPrev = align === 'left'
   return (
     <Link
-      to={`/projects/${project.slug}`}
+      to={to(`/projects/${project.slug}`)}
       className={`group flex items-center gap-5 ${isPrev ? '' : 'flex-row-reverse text-right sm:col-start-2'}`}
     >
       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-slate-300 dark:border-slate-700 text-xl transition-colors group-hover:border-slate-900 dark:group-hover:border-slate-400">
@@ -43,7 +46,7 @@ function NeighbourLink({ project, label, align }) {
 
 export default function ProjectDetail() {
   const { slug } = useParams()
-  const { t, localize } = useLang()
+  const { t, to, localize } = useLang()
   const base = getProject(slug)
   const project = base && localize(base)
   const title = project?.title
@@ -76,7 +79,7 @@ export default function ProjectDetail() {
       <div className={container}>
         <Reveal>
           <Link
-            to={{ pathname: '/', hash: '#projects' }}
+            to={{ pathname: to('/'), hash: '#projects' }}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400 transition-colors hover:text-slate-900 dark:hover:text-slate-50"
           >
             <i className="bi bi-arrow-left" /> {t.allProjects}

@@ -7,10 +7,10 @@ import { projects, projectFilters } from '../data/projects.js'
 import { useLang } from '../i18n/LanguageContext.jsx'
 
 export function ProjectCard({ p, featured = false }) {
-  const { t } = useLang()
+  const { t, to } = useLang()
   return (
     <Link
-      to={`/projects/${p.slug}`}
+      to={to(`/projects/${p.slug}`)}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors duration-150 hover:border-slate-400 dark:hover:border-slate-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       <div className="relative overflow-hidden border-b border-slate-100 dark:border-slate-800 bg-slate-100 dark:bg-slate-800">

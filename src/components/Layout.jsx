@@ -4,13 +4,16 @@ import Navbar from './Navbar.jsx'
 import Footer from './Footer.jsx'
 import ScrollTop from './ScrollTop.jsx'
 import { navItems } from '../data/site.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 // id section sama untuk semua bahasa, jadi cukup ambil dari versi English
 const sectionIds = ['hero', ...navItems.map((n) => n.href.slice(1))]
 
 export default function Layout() {
   const [activeSection, setActiveSection] = useState('hero')
-  const { pathname, hash } = useLocation()
+  const { hash } = useLocation()
+  // Pakai alamat tanpa awalan /id, supaya ganti bahasa tidak bikin halaman loncat ke atas
+  const { basePath } = useLang()
 
   // Pindah halaman / klik menu: scroll ke section yang dituju atau ke atas
   useEffect(() => {
@@ -21,11 +24,11 @@ export default function Layout() {
     } else {
       window.scrollTo(0, 0)
     }
-  }, [pathname, hash])
+  }, [basePath, hash])
 
   // Scroll spy: tandai menu aktif sesuai section yang sedang dilihat
   useEffect(() => {
-    if (pathname !== '/') return
+    if (basePath !== '/') return
     const onScroll = () => {
       const pos = window.scrollY + 140
       let current = 'hero'
@@ -39,7 +42,7 @@ export default function Layout() {
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [pathname])
+  }, [basePath])
 
   return (
     <>
