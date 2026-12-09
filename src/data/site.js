@@ -17,7 +17,8 @@ export const hero = {
   availability: 'Available for freelance & full-time roles',
   greeting: "Hi, I'm",
   name: 'Ikhsan Abdillah',
-  typed: ['Full-Stack Web Developer', 'Software Engineer', 'UI/UX Designer'],
+  typed: ['Full-stack web developer', 'Software engineer', 'UI/UX designer'],
+  mainStack: 'PHP · Java · Golang',
   description:
     'I build fast, reliable web applications with Laravel, CodeIgniter, and modern frontend tools, helping businesses and institutions turn manual processes into clean digital products.',
   photo: '/assets/img/ikhsan2.webp',
@@ -29,7 +30,7 @@ export const hero = {
 }
 
 export const about = {
-  headline: 'Full-stack developer with an eye for design.',
+  headline: 'Full-stack developer with an eye for design',
   paragraphs: [
     'I am a Full-Stack Web Developer based in Jakarta with more than five years of professional experience and a Bachelor’s degree in Informatics Engineering from Universitas Indraprasta PGRI.',
     'I design clean, modern interfaces and build robust backends with PHP, Laravel, and CodeIgniter. I enjoy working closely with clients and cross-functional teams to ship scalable solutions that solve real business problems.',
@@ -51,9 +52,9 @@ export const experience = [
     period: 'Jun 2025 – Present',
     company: 'PT Sumber Data Indonesia',
     points: [
-      'Design UI/UX wireframes and modern interfaces for web-based applications.',
-      'Develop and redesign scalable web applications with PHP, CodeIgniter, and Laravel.',
-      'Manage server deployment, maintenance, and code integration through CI/CD pipelines and SSH.',
+      'Design UI/UX wireframes and modern interfaces for web-based applications',
+      'Develop and redesign scalable web applications with PHP, CodeIgniter, and Laravel',
+      'Manage server deployment, maintenance, and code integration through CI/CD pipelines and SSH',
     ],
   },
   {
@@ -61,9 +62,9 @@ export const experience = [
     period: 'Aug 2022 – Jan 2024',
     company: 'PT Anarya Teknologi Indonesia',
     points: [
-      'Ran user interviews and translated requirements into functional software specifications.',
-      'Designed, built, and tested applications from scratch against technical and business requirements.',
-      'Handled maintenance, performance tuning, and bug fixing to keep applications stable.',
+      'Ran user interviews and translated requirements into functional software specifications',
+      'Designed, built, and tested applications from scratch against technical and business requirements',
+      'Handled maintenance, performance tuning, and bug fixing to keep applications stable',
     ],
   },
   {
@@ -71,9 +72,9 @@ export const experience = [
     period: 'Apr 2019 – Jun 2022',
     company: 'PT Khatulistiwa Mandala',
     points: [
-      'Maintained and optimised existing web applications for performance and reliability.',
-      'Developed backend services and web applications with native PHP and Laravel.',
-      'Carried out testing, debugging, and iterative performance improvements.',
+      'Maintained and optimised existing web applications for performance and reliability',
+      'Developed backend services and web applications with native PHP and Laravel',
+      'Carried out testing, debugging, and iterative performance improvements',
     ],
   },
 ]
@@ -93,9 +94,9 @@ export const organization = [
     period: '2021 – 2023',
     company: 'Basketball Student Activity Unit, Universitas Indraprasta PGRI',
     points: [
-      'Distributed training schedules and announcements through WhatsApp and Instagram.',
-      'Planned and published consistent social media content to grow the club’s online presence.',
-      'Designed posters and seasonal campaigns that increased member engagement.',
+      'Distributed training schedules and announcements through WhatsApp and Instagram',
+      'Planned and published consistent social media content to grow the club’s online presence',
+      'Designed posters and seasonal campaigns that increased member engagement',
     ],
   },
 ]
@@ -146,22 +147,22 @@ export const services = [
   {
     icon: 'bi-globe2',
     title: 'Web Development',
-    description: 'Fast, responsive, and scalable web applications built around your business goals.',
+    description: 'Fast, responsive, and scalable web applications built around your business goals',
   },
   {
     icon: 'bi-cpu',
     title: 'Software Development',
-    description: 'Reliable backend systems, APIs, and custom software for complex business logic.',
+    description: 'Reliable backend systems, APIs, and custom software for complex business logic',
   },
   {
     icon: 'bi-bezier2',
     title: 'UI/UX Design',
-    description: 'Intuitive interfaces and user flows designed in Figma, ready to hand off to development.',
+    description: 'Intuitive interfaces and user flows designed in Figma, ready to hand off to development',
   },
   {
     icon: 'bi-palette2',
     title: 'Graphic Design',
-    description: 'Marketing visuals, branding assets, and social media content that stay on brand.',
+    description: 'Marketing visuals, branding assets, and social media content that stay on brand',
   },
 ]
 
@@ -169,35 +170,35 @@ const t = (file) => `/assets/img/testimonials/${file}`
 export const testimonials = [
   {
     quote:
-      'Working with Ikhsan on the Hellocation project was a great experience. The application runs smoothly, every feature works as requested, and the results are highly reliable for our internal evaluations.',
+      'Working with Ikhsan on the Hellocation project was a great experience. The application runs smoothly, every feature works as requested, and the results are highly reliable for our internal evaluations',
     photo: t('testimonials-1.webp'),
     name: 'Widiya Hartati',
     title: 'HR, PT Halo Edukasi Indonesia',
   },
   {
     quote:
-      'It was a pleasure working with Ikhsan. He executed our design flawlessly and contributed smart creative ideas that improved the user experience. He truly captured the cheerful vibe we wanted for Lovo.',
+      'It was a pleasure working with Ikhsan. He executed our design flawlessly and contributed smart creative ideas that improved the user experience. He truly captured the cheerful vibe we wanted for Lovo',
     photo: t('testimonials-2.webp'),
     name: 'Dudy Maulana',
     title: 'CEO & Founder, Lovo Agency',
   },
   {
     quote:
-      'We needed a centralised, secure, and stable system, and Ikhsan delivered exactly that with SafeZone. The application is highly reliable for managing officer data and serves as our information centre.',
+      'We needed a centralised, secure, and stable system, and Ikhsan delivered exactly that with SafeZone. The application is highly reliable for managing officer data and serves as our information centre',
     photo: t('testimonials-3.webp'),
     name: 'Dian Novita',
     title: 'Management, Meadow Green Residence 3',
   },
   {
     quote:
-      'We are very satisfied with Ikhsan’s work. The workflow, from the disease list to the diagnosis history, is clear and well structured. It is a practical desktop application that solves the problems we face in the field.',
+      'We are very satisfied with Ikhsan’s work. The workflow, from the disease list to the diagnosis history, is clear and well structured. It is a practical desktop application that solves the problems we face in the field',
     photo: t('testimonials-4.webp'),
     name: 'Ali Al Husaini',
     title: 'Leader, PMI Jakarta Selatan',
   },
   {
     quote:
-      'Working with Ikhsan has been a great experience. He delivered a reliable, user-friendly asset management system that streamlined our administrative workflow.',
+      'Working with Ikhsan has been a great experience. He delivered a reliable, user-friendly asset management system that streamlined our administrative workflow',
     photo: t('testimonials-5.webp'),
     name: 'Erfan Erfiansyah',
     title: 'Lecturer, Muhammadiyah University of Bandung',
@@ -205,8 +206,8 @@ export const testimonials = [
 ]
 
 export const contact = {
-  heading: "Have a project in mind? Let's build it together.",
-  text: 'Tell me a little about your project or the role you are hiring for, and I will get back to you as soon as possible.',
+  heading: "Have a project in mind? Let's build it together",
+  text: 'Tell me a little about your project or the role you are hiring for, and I will get back to you as soon as possible',
   email: 'abdillahikhsan34@gmail.com',
   phone: '+62 896 0392 8198',
   phoneHref: 'tel:+6289603928198',

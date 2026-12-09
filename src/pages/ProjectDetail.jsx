@@ -11,7 +11,7 @@ import { projects, getProject, categoryLabel } from '../data/projects.js'
 function CaseBlock({ label, children }) {
   return (
     <div>
-      <h2 className="mb-3 flex items-center gap-3 text-xl font-bold">
+      <h2 className="mb-3 flex items-center gap-3 text-xl font-medium">
         <span className="h-5 w-1 rounded-full bg-accent" />
         {label}
       </h2>
@@ -56,10 +56,10 @@ export default function ProjectDetail() {
           >
             <i className="bi bi-arrow-left" /> All projects
           </Link>
-          <p className="mt-8 text-sm font-semibold tracking-[0.18em] text-accent uppercase">
+          <p className="mt-8 font-mono text-[13px] text-slate-500 dark:text-slate-400">
             {categoryLabel[project.category]}
           </p>
-          <h1 className="mt-3 max-w-4xl text-4xl leading-tight font-extrabold tracking-tight text-balance md:text-5xl">
+          <h1 className="mt-3 max-w-4xl text-4xl leading-tight font-semibold tracking-tight text-balance md:text-5xl">
             {project.title}
           </h1>
           <p className="mt-4 max-w-3xl text-lg text-slate-500 dark:text-slate-400">{project.summary}</p>
@@ -100,7 +100,7 @@ export default function ProjectDetail() {
 
           <Reveal delay={200} className="self-start lg:sticky lg:top-28">
             <aside className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 p-6">
-              <h3 className="mb-4 text-base font-bold">Project details</h3>
+              <h3 className="mb-4 text-base font-medium">Project details</h3>
               <dl className="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
                 {info.map((row) => (
                   <div key={row.label} className="flex justify-between gap-4 py-3">
@@ -139,11 +139,11 @@ export default function ProjectDetail() {
           <Link to={`/projects/${next.slug}`} className="group flex items-center justify-between gap-6">
             <div>
               <p className="text-sm text-slate-500 dark:text-slate-400">Next project</p>
-              <p className="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-50 transition-colors group-hover:text-accent md:text-3xl">
+              <p className="mt-1 text-2xl font-medium text-slate-900 dark:text-slate-50 transition-colors group-hover:text-accent md:text-3xl">
                 {next.title}
               </p>
             </div>
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-slate-300 dark:border-slate-700 text-xl transition-all group-hover:translate-x-1 group-hover:border-slate-900 dark:group-hover:border-slate-400">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-slate-300 dark:border-slate-700 text-xl transition-colors group-hover:border-slate-900 dark:group-hover:border-slate-400">
               <i className="bi bi-arrow-right" />
             </span>
           </Link>

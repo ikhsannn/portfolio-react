@@ -1,4 +1,5 @@
 // Data semua project. Tambah / edit project cukup di file ini.
+// `featured: true` menampilkan project sebagai kartu besar di baris teratas.
 
 export const projectFilters = [
   { key: 'all', label: 'All' },
@@ -19,6 +20,7 @@ const img = (folder, count) =>
 export const projects = [
   {
     slug: 'sdi-web',
+    featured: true,
     category: 'web',
     thumbnail: '/assets/img/portfolio/web-app-5.webp',
     title: 'Sumber Data Indonesia Website',
@@ -27,7 +29,7 @@ export const projects = [
     role: 'Web Developer',
     stack: ['Laravel', 'Tailwind CSS', 'PostgreSQL'],
     visibility: 'Public',
-    summary: 'Corporate website built end to end, from database design to responsive frontend components.',
+    summary: 'Corporate website built end to end, from database design to responsive frontend components',
     images: img('sdi-web', 4),
     overview:
       'Full-stack development of the corporate website for PT Sumber Data Indonesia, built to strengthen the company’s digital credibility and present its enterprise solutions clearly.',
@@ -39,15 +41,16 @@ export const projects = [
   },
   {
     slug: 'asset-system',
+    featured: true,
     category: 'web',
-    thumbnail: '/assets/img/portfolio/web-app-4.webp',
+    thumbnail: '/assets/img/portfolio/asset-system/asset-system-1.webp',
     title: 'Campus Asset Management System',
     client: 'Muhammadiyah University of Bandung',
     year: '2026',
     role: 'Full-Stack Developer',
-    stack: ['CodeIgniter 3', 'Bootstrap 5', 'jQuery', 'MySQL'],
+    stack: ['CodeIgniter', 'Bootstrap', 'jQuery', 'MySQL'],
     visibility: 'Public',
-    summary: 'Inventory platform with QR labelling and movement tracking for thousands of institutional assets.',
+    summary: 'Inventory platform with QR labelling and movement tracking for thousands of institutional assets',
     images: img('asset-system', 5),
     overview:
       'A web-based inventory platform that centralises, organises, and monitors thousands of institutional assets in a single database.',
@@ -65,9 +68,9 @@ export const projects = [
     client: 'PT Sumber Data Indonesia',
     year: '2025',
     role: 'Web Developer',
-    stack: ['CodeIgniter 3', 'Bootstrap 4', 'PostgreSQL'],
+    stack: ['CodeIgniter', 'Bootstrap', 'PostgreSQL'],
     visibility: 'Public',
-    summary: 'ISP website with a package catalogue and an online pre-survey form connected to the backend.',
+    summary: 'ISP website with a package catalogue and an online pre-survey form connected to the backend',
     images: img('zetta', 4),
     overview:
       'Company website for Zetta-Net, an internet service provider, serving as the main digital channel for acquiring new customers and presenting its internet packages.',
@@ -85,9 +88,9 @@ export const projects = [
     client: 'PT Asiana Mika Indonesia',
     year: '2025',
     role: 'Web Developer',
-    stack: ['CodeIgniter 3', 'Tailwind CSS', 'jQuery'],
+    stack: ['CodeIgniter', 'Tailwind CSS', 'jQuery'],
     visibility: 'Public',
-    summary: 'Responsive corporate website and service portal for an IT and telecommunications provider.',
+    summary: 'Responsive corporate website and service portal for an IT and telecommunications provider',
     images: img('asiagate', 4),
     overview:
       'A modern, responsive company website that showcases Asiagate’s services and positions it as a credible IT and telecommunications solutions provider.',
@@ -105,9 +108,9 @@ export const projects = [
     client: 'Lovo Agency',
     year: '2025',
     role: 'Frontend Developer',
-    stack: ['Bootstrap 5', 'jQuery'],
+    stack: ['Codeigniter', 'Bootstrap', 'MySQL'],
     visibility: 'Private',
-    summary: 'Playful, animation-rich company profile that brings a 3D brand design to the web.',
+    summary: 'Playful, animation-rich company profile that brings a 3D brand design to the web',
     images: img('lovo', 4),
     overview:
       'A vibrant company profile website that expresses Lovo’s identity as an innovative, playful creative agency.',
@@ -120,14 +123,14 @@ export const projects = [
   {
     slug: 'hellocation',
     category: 'web',
-    thumbnail: '/assets/img/portfolio/web-app-3.webp',
+    thumbnail: '/assets/img/portfolio/hellocation/hellocation-2.webp',
     title: 'Hellocation',
     client: 'PT Halo Edukasi Indonesia',
     year: '2024',
     role: 'Full-Stack Developer',
-    stack: ['Laravel 10', 'Bootstrap 4', 'jQuery', 'MySQL'],
+    stack: ['Laravel', 'Bootstrap', 'MySQL'],
     visibility: 'Private',
-    summary: 'Decision support system that ranks employee-of-the-period candidates using the SAW method.',
+    summary: 'Decision support system that ranks employee-of-the-period candidates using the SAW method',
     images: img('hellocation', 5),
     overview:
       'A web-based Decision Support System (DSS) that helps HR select top-performing employees objectively using the Simple Additive Weighting (SAW) method.',
@@ -145,9 +148,9 @@ export const projects = [
     client: 'Meadow Green Residence 3',
     year: '2023',
     role: 'Full-Stack Developer',
-    stack: ['PHP', 'Laravel', 'Bootstrap 4', 'MySQL'],
+    stack: ['Laravel', 'Bootstrap', 'MySQL'],
     visibility: 'Private',
-    summary: 'Residential security portal and information centre for a housing community.',
+    summary: 'Residential security portal and information centre for a housing community',
     images: img('safezone', 4),
     overview:
       'A web platform that serves as the information centre and security portal for the Meadow Green Residence 3 housing complex.',
@@ -160,14 +163,14 @@ export const projects = [
   {
     slug: 'simpati223',
     category: 'web',
-    thumbnail: '/assets/img/portfolio/web-app-1.webp',
+    thumbnail: '/assets/img/portfolio/simpati223/simpati223-2.webp',
     title: 'Simpati 223',
     client: 'SMPN 223 Jakarta',
     year: '2023',
     role: 'Full-Stack Developer',
-    stack: ['PHP', 'Bootstrap 4', 'MySQL'],
+    stack: ['PHP', 'Bootstrap', 'MySQL'],
     visibility: 'Private',
-    summary: 'Digital correspondence log for a school administration office, replacing handwritten records.',
+    summary: 'Digital correspondence log for a school administration office, replacing handwritten records',
     images: img('simpati223', 4),
     overview:
       'A web application that digitises the recording of incoming and outgoing correspondence for the administration office of SMPN 223 Jakarta.',
@@ -180,14 +183,14 @@ export const projects = [
   {
     slug: 'expert-system',
     category: 'software',
-    thumbnail: '/assets/img/portfolio/desktop-app-2.webp',
+    thumbnail: '/assets/img/portfolio/expert-system/expert-system-4.webp',
     title: 'ARI Diagnosis Expert System',
     client: 'PMI Jakarta Selatan',
     year: '2024',
     role: 'Software Developer',
     stack: ['Java Swing', 'MySQL'],
     visibility: 'Private',
-    summary: 'Desktop expert system that diagnoses acute respiratory infections using forward chaining.',
+    summary: 'Desktop expert system that diagnoses acute respiratory infections using forward chaining',
     images: img('expert-system', 5),
     overview:
       'A Java desktop application that helps Indonesian Red Cross (PMI) staff diagnose Acute Respiratory Infections (ARI) accurately using expert system methods.',
@@ -200,14 +203,14 @@ export const projects = [
   {
     slug: 'sipenja',
     category: 'software',
-    thumbnail: '/assets/img/portfolio/desktop-app-1.webp',
+    thumbnail: '/assets/img/portfolio/sipenja/sipenja-3.webp',
     title: 'Sipenja',
     client: 'SMKN Al Hidayah 1',
     year: '2024',
     role: 'Software Developer',
     stack: ['Java Swing', 'MySQL'],
     visibility: 'Private',
-    summary: 'Decision support system that selects KJP assistance recipients fairly using the SAW method.',
+    summary: 'Decision support system that selects KJP assistance recipients fairly using the SAW method',
     images: img('sipenja', 4),
     overview:
       'A desktop Decision Support System that objectively selects students eligible for the KJP (Kartu Jakarta Pintar) assistance programme using the SAW method.',
@@ -227,7 +230,7 @@ export const projects = [
     role: 'UI/UX Designer',
     stack: ['Figma', 'Wireframing', 'Prototyping'],
     visibility: 'Private',
-    summary: 'Responsive interface design and interactive prototype for a corporate website.',
+    summary: 'Responsive interface design and interactive prototype for a corporate website',
     images: img('sdi-figma', 4),
     overview:
       'A modern, responsive interface design for a corporate website, crafted to feel intuitive and to build digital authority.',
@@ -235,6 +238,46 @@ export const projects = [
       'The company wanted a fresh digital identity. The challenge was presenting complex enterprise services through a clean, minimal design that communicates trust and clarity to a diverse corporate audience.',
     solution:
       'I produced wireframes, a component structure, and interactive prototypes, applying user-centred principles for clear information architecture, strong calls to action, and layouts that adapt from desktop to mobile.',
+    link: null,
+  },
+  {
+    slug: 'meetinghub',
+    category: 'web',
+    thumbnail: '/assets/img/portfolio/meetinghub.webp',
+    title: 'MeetingHub',
+    client: 'PT Sumber Data Indonesia',
+    year: '2026',
+    role: 'Full-Stack Developer',
+    stack: ['Laravel', 'Tailwind CSS', 'PostgreSQL'],
+    visibility: 'Public',
+    summary: 'Meeting Room Booking System for efficiency, schedule synchronization, and seamless collaboration.',
+    images: img('meetinghub', 5),
+    overview:
+      'A web-based platform that centralizes meeting room bookings, schedule organization, and monitoring of institutional meeting room usage within a single integrated system.',
+    challenge:
+      'Manual meeting room booking often leads to schedule conflicts (double booking), difficulty in finding available rooms in real-time, and a lack of a clear audit trail regarding who used the room.',
+    solution:
+      'I built the "MeetingHub" portal, which allows users to book rooms quickly, automatically synchronizes schedules across divisions, and features a management access portal (as seen on the login form) to monitor and manage meeting facilities centrally and efficiently.',
+    link: { url: 'https://bookroom.sdi.net.id/', label: 'Visit Live Site' },
+  },
+  {
+    slug: 'zflow',
+    category: 'web',
+    thumbnail: '/assets/img/portfolio/zflow.webp',
+    title: 'ZFlow',
+    client: 'PT Sumber Data Indonesia',
+    year: '2026',
+    role: 'Full-Stack Developer',
+    stack: ['Laravel', 'Tailwind CSS', 'PostgreSQL'],
+    visibility: 'Private',
+    summary: 'Document request and multi-level approval workflow system for internal divisions',
+    images: img('zflow', 5),
+    overview:
+      'An internal web platform that digitises document requests, from submission and multi-level approval to the final PDF, with full tracking of every request in one place.',
+    challenge:
+      'Document requests such as payroll, procurement, and HR forms were handled manually, so approvals were slow, hard to trace, and easy to lose. Each document type also needed its own template and approval chain.',
+    solution:
+      'I built ZFlow with separate user and admin portals. Users submit requests with attachments and follow each approval step on a timeline, while administrators manage document types, templates, and approval flows per document type. Approved requests can be downloaded as PDFs, and the dashboard highlights document types that still lack templates or approval flows.',
     link: null,
   },
 ]

@@ -14,9 +14,9 @@ export default function About() {
             {about.paragraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
-            <p className="border-l-2 border-accent pl-4 text-base text-slate-500 dark:text-slate-400 italic">{about.objective}</p>
+            <p className="border-l-2 border-slate-300 pl-4 text-base text-slate-500 dark:border-slate-700 dark:text-slate-400">{about.objective}</p>
           </Reveal>
-          <Reveal delay={150} className="mt-8 flex flex-wrap items-center gap-5">
+          <Reveal delay={150} className="mt-8 flex flex-wrap items-center gap-6">
             <a href={about.cv} target="_blank" rel="noreferrer" className={btnPrimary}>
               <i className="bi bi-file-earmark-arrow-down" /> Download CV
             </a>
@@ -24,7 +24,7 @@ export default function About() {
               href={certificationsUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 dark:text-slate-300 underline-offset-4 hover:text-accent hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 underline-offset-4 transition-colors duration-150 hover:text-slate-900 hover:underline dark:text-slate-300 dark:hover:text-slate-50"
             >
               View certifications <i className="bi bi-arrow-up-right" />
             </a>
@@ -35,14 +35,12 @@ export default function About() {
           {about.facts.map((f) => (
             <div
               key={f.label}
-              className="flex items-center gap-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 transition-shadow hover:shadow-md"
+              className="flex items-start gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft dark:bg-accent/15 text-lg text-accent">
-                <i className={`bi ${f.icon}`} />
-              </span>
+              <i className={`bi ${f.icon} mt-0.5 w-5 shrink-0 text-lg leading-5 text-slate-400 dark:text-slate-500`} aria-hidden="true" />
               <div className="min-w-0">
-                <p className="text-xs font-medium tracking-wide text-slate-400 dark:text-slate-500 uppercase">{f.label}</p>
-                <p className="font-semibold text-slate-900 dark:text-slate-50 [overflow-wrap:anywhere]">{f.value}</p>
+                <p className="text-sm text-slate-500 dark:text-slate-400">{f.label}</p>
+                <p className="mt-1 font-medium text-slate-900 dark:text-slate-50 [overflow-wrap:anywhere]">{f.value}</p>
               </div>
             </div>
           ))}

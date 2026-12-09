@@ -10,6 +10,9 @@
   --color-accent-soft: #fff1f2;
 
   --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Mono untuk metadata: tanggal, klien, angka */
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Di mode gelap aksennya sedikit lebih terang biar tetap kebaca di latar gelap */
@@ -43,8 +46,8 @@
 /* Animasi muncul saat discroll */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(12px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal.is-visible {
   opacity: 1;
@@ -55,6 +58,7 @@
   html { scroll-behavior: auto; }
 }
 
+/* Kursor ketik di hero */
 .typed-cursor {
   animation: blink 0.9s steps(1) infinite;
 }
@@ -62,37 +66,30 @@
   50% { opacity: 0; }
 }
 
-/* Pola grid halus untuk latar hero */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(15 23 42 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(15 23 42 / 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 75%);
+/* Menu mobile: muncul pelan dari atas */
+.menu-in {
+  animation: menu-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.dark .bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
 }
 
 /* Swiper */
 .swiper-pagination-bullet {
   background: #cbd5e1 !important;
   opacity: 1 !important;
-  transition: width 0.3s ease;
+  transition: background-color 0.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .dark .swiper-pagination-bullet {
   background: #475569 !important;
 }
 .swiper-pagination-bullet-active {
   background: var(--color-accent) !important;
-  width: 22px !important;
-  border-radius: 9999px !important;
+
 }
 .swiper-pagination {
   position: relative !important;
-  margin-top: 1.75rem;
+  margin-top: 2rem;
 }
 .swiper-slide {
   height: auto !important;
