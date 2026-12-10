@@ -1,5 +1,6 @@
 // Versi Bahasa Indonesia dari site.js. Ikon, link, dan angka diambil dari site.js,
 // jadi di sini cukup teksnya saja. Urutan item harus sama dengan site.js.
+// Gaya bahasa: natural dan profesional, bukan terjemahan kata per kata dari versi English.
 
 import * as en from './site.js'
 
@@ -20,19 +21,19 @@ export const certificationsUrl = en.certificationsUrl
 
 export const hero = {
   ...en.hero,
-  availability: 'Terbuka untuk proyek freelance & posisi full-time',
+  availability: 'Terbuka untuk proyek freelance & kerja full-time',
   greeting: 'Halo, saya',
   description:
-    'Saya membangun aplikasi web yang cepat dan andal dengan CodeIgniter, Laravel, dan tools frontend modern, membantu bisnis dan institusi mengubah proses manual menjadi produk digital yang rapi.',
-  stats: withText(en.hero.stats, [{ label: 'Tahun pengalaman' }, { label: 'Proyek selesai' }, { label: 'Klien dilayani' }]),
+    'Saya membuat aplikasi web yang cepat dan stabil dengan CodeIgniter, Laravel, dan tools frontend modern, untuk membantu bisnis dan instansi beralih dari proses manual ke sistem digital yang rapi.',
+  stats: withText(en.hero.stats, [{ label: 'Tahun pengalaman' }, { label: 'Proyek selesai' }, { label: 'Klien' }]),
 }
 
 export const about = {
   ...en.about,
-  headline: 'Full-stack developer yang juga peka desain',
+  headline: 'Full-stack developer yang juga paham desain',
   paragraphs: [
-    'Saya Full-Stack Web Developer yang berbasis di Jakarta dengan pengalaman profesional lebih dari lima tahun dan gelar Sarjana Teknik Informatika dari Universitas Indraprasta PGRI.',
-    'Saya merancang antarmuka yang bersih dan modern serta membangun backend yang kokoh dengan PHP, Laravel, dan CodeIgniter. Saya senang bekerja erat dengan klien dan tim lintas fungsi untuk menghadirkan solusi yang skalabel dan menjawab masalah bisnis nyata.',
+    'Saya Full-Stack Web Developer di Jakarta dengan pengalaman lebih dari lima tahun, lulusan S1 Teknik Informatika Universitas Indraprasta PGRI.',
+    'Saya terbiasa mengerjakan dua sisi sekaligus: merancang tampilan yang bersih dan modern, lalu membangun backend yang solid dengan PHP, Laravel, dan CodeIgniter. Saya suka bekerja dekat dengan klien dan tim, supaya aplikasi yang dibuat benar-benar menjawab masalah di lapangan dan mudah dikembangkan.',
   ],
   facts: withText(en.about.facts, [
     { label: 'Lokasi' },
@@ -41,31 +42,31 @@ export const about = {
     { label: 'Freelance', value: 'Tersedia' },
   ]),
   objective:
-    'Saat ini terbuka untuk posisi dan proyek yang memadukan full-stack development, software engineering, dan desain UI/UX.',
+    'Saat ini saya terbuka untuk posisi atau proyek di bidang full-stack development, software engineering, dan desain UI/UX.',
 }
 
 export const experience = withText(en.experience, [
   {
     period: 'Jun 2025 – Sekarang',
     points: [
-      'Merancang wireframe UI/UX dan antarmuka modern untuk aplikasi berbasis web',
-      'Mengembangkan dan me-redesign aplikasi web yang skalabel dengan PHP, CodeIgniter, dan Laravel',
-      'Mengelola deployment server, maintenance, dan integrasi kode melalui pipeline CI/CD dan SSH',
+      'Membuat wireframe dan desain UI/UX untuk aplikasi web',
+      'Mengembangkan dan me-redesign aplikasi web dengan PHP, CodeIgniter, dan Laravel',
+      'Mengurus deployment, maintenance server, dan integrasi kode lewat CI/CD dan SSH',
     ],
   },
   {
     period: 'Agu 2022 – Jan 2024',
     points: [
-      'Melakukan wawancara pengguna dan menerjemahkan kebutuhan menjadi spesifikasi perangkat lunak',
-      'Merancang, membangun, dan menguji aplikasi dari nol sesuai kebutuhan teknis dan bisnis',
-      'Menangani maintenance, optimasi performa, dan perbaikan bug agar aplikasi tetap stabil',
+      'Mewawancarai pengguna dan menerjemahkan kebutuhan mereka menjadi spesifikasi software',
+      'Merancang, membangun, dan menguji aplikasi dari nol sesuai kebutuhan bisnis dan teknis',
+      'Menangani maintenance, optimasi performa, dan perbaikan bug supaya aplikasi tetap stabil',
     ],
   },
   {
     points: [
-      'Memelihara dan mengoptimalkan aplikasi web yang sudah berjalan agar performa dan keandalannya terjaga',
-      'Mengembangkan layanan backend dan aplikasi web dengan PHP native dan Laravel',
-      'Melakukan pengujian, debugging, dan peningkatan performa secara bertahap',
+      'Merawat dan mengoptimalkan aplikasi web yang sudah berjalan supaya lebih cepat dan stabil',
+      'Mengembangkan backend dan aplikasi web dengan PHP native dan Laravel',
+      'Melakukan testing, debugging, dan perbaikan performa secara bertahap',
     ],
   },
 ])
@@ -77,11 +78,11 @@ export const education = withText(en.education, [
 export const organization = withText(en.organization, [
   {
     role: 'Kepala Divisi Komunikasi & Informasi',
-    company: 'Unit Kegiatan Mahasiswa Basket, Universitas Indraprasta PGRI',
+    company: 'UKM Basket, Universitas Indraprasta PGRI',
     points: [
-      'Menyebarkan jadwal latihan dan pengumuman melalui WhatsApp dan Instagram',
-      'Merencanakan dan menerbitkan konten media sosial secara konsisten untuk memperluas jangkauan online klub',
-      'Mendesain poster dan kampanye musiman yang meningkatkan keterlibatan anggota',
+      'Mengabarkan jadwal latihan dan pengumuman lewat WhatsApp dan Instagram',
+      'Merencanakan dan mengunggah konten media sosial secara rutin untuk memperluas jangkauan klub',
+      'Mendesain poster dan kampanye musiman yang membuat anggota lebih aktif',
     ],
   },
 ])
@@ -96,51 +97,51 @@ export const skillGroups = withText(en.skillGroups, [
 export const services = withText(en.services, [
   {
     title: 'Pengembangan Web',
-    description: 'Aplikasi web yang cepat, responsif, dan skalabel, dibangun sesuai tujuan bisnis Anda',
+    description: 'Aplikasi web yang cepat, responsif, dan mudah dikembangkan, dibuat sesuai kebutuhan bisnis Anda',
   },
   {
     title: 'Pengembangan Software',
-    description: 'Sistem backend, API, dan software custom yang andal untuk logika bisnis yang kompleks',
+    description: 'Backend, API, dan software custom yang andal untuk proses bisnis yang rumit',
   },
   {
     title: 'Desain UI/UX',
-    description: 'Antarmuka dan alur pengguna yang intuitif, dirancang di Figma dan siap diteruskan ke tim development',
+    description: 'Tampilan dan alur aplikasi yang mudah dipahami, didesain di Figma dan siap dikerjakan tim developer',
   },
   {
     title: 'Desain Grafis',
-    description: 'Visual pemasaran, aset branding, dan konten media sosial yang konsisten dengan identitas brand',
+    description: 'Materi promosi, aset branding, dan konten media sosial yang selaras dengan identitas brand',
   },
 ])
 
 export const testimonials = withText(en.testimonials, [
   {
     quote:
-      'Bekerja sama dengan Ikhsan di proyek Hellocation adalah pengalaman yang menyenangkan. Aplikasinya berjalan lancar, semua fitur sesuai permintaan, dan hasilnya sangat bisa diandalkan untuk evaluasi internal kami',
+      'Senang bekerja sama dengan Ikhsan di proyek Hellocation. Aplikasinya lancar, semua fitur sesuai permintaan, dan sangat membantu evaluasi internal kami',
   },
   {
     quote:
-      'Senang sekali bekerja dengan Ikhsan. Ia mengeksekusi desain kami dengan sempurna dan menyumbang ide kreatif yang meningkatkan pengalaman pengguna. Ia benar-benar menangkap nuansa ceria yang kami inginkan untuk Lovo',
+      'Senang sekali bisa bekerja dengan Ikhsan. Desain kami dikerjakan dengan sangat rapi, dan dia juga menyumbang ide-ide kreatif yang membuat pengalaman pengguna jadi lebih baik. Nuansa ceria yang kami mau untuk Lovo benar-benar dapat',
   },
   {
     quote:
-      'Kami membutuhkan sistem yang terpusat, aman, dan stabil, dan Ikhsan menghadirkannya lewat SafeZone. Aplikasinya sangat andal untuk mengelola data petugas dan menjadi pusat informasi kami',
+      'Kami butuh sistem yang terpusat, aman, dan stabil, dan Ikhsan mewujudkannya lewat SafeZone. Aplikasinya sangat bisa diandalkan untuk mengelola data petugas dan kini jadi pusat informasi kami',
     title: 'Manajemen, Meadow Green Residence 3',
   },
   {
     quote:
-      'Kami sangat puas dengan hasil kerja Ikhsan. Alurnya, dari daftar penyakit hingga riwayat diagnosis, jelas dan terstruktur. Aplikasi desktop yang praktis dan menyelesaikan masalah yang kami hadapi di lapangan',
+      'Kami sangat puas dengan hasil kerja Ikhsan. Alurnya jelas dan runtut, dari daftar penyakit sampai riwayat diagnosis. Aplikasi desktopnya praktis dan benar-benar menjawab masalah kami di lapangan',
     title: 'Ketua, PMI Jakarta Selatan',
   },
   {
     quote:
-      'Bekerja sama dengan Ikhsan adalah pengalaman yang luar biasa. Ia menghadirkan sistem manajemen aset yang andal dan mudah digunakan, yang menyederhanakan alur kerja administrasi kami',
+      'Bekerja sama dengan Ikhsan sangat menyenangkan. Sistem manajemen asetnya andal dan mudah dipakai, dan membuat pekerjaan administrasi kami jauh lebih ringkas',
     title: 'Dosen, Universitas Muhammadiyah Bandung',
   },
 ])
 
 export const contact = {
   ...en.contact,
-  heading: 'Punya proyek? Yuk wujudkan bersama',
-  text: 'Ceritakan sedikit tentang proyek Anda atau posisi yang sedang Anda buka, dan saya akan segera membalas',
+  heading: 'Punya proyek? Yuk, kita wujudkan bersama',
+  text: 'Ceritakan sedikit soal proyek Anda atau posisi yang sedang dibuka, nanti saya balas secepatnya',
   whatsappText: 'Halo Ikhsan, saya sudah lihat portofolio kamu dan ingin ngobrol soal proyek.',
 }

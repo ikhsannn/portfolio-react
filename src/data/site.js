@@ -39,8 +39,8 @@ export const hero = {
 export const about = {
   headline: 'Full-stack developer with an eye for design',
   paragraphs: [
-    'I am a Full-Stack Web Developer based in Jakarta with more than five years of professional experience and a Bachelor’s degree in Informatics Engineering from Universitas Indraprasta PGRI.',
-    'I design clean, modern interfaces and build robust backends with PHP, Laravel, and CodeIgniter. I enjoy working closely with clients and cross-functional teams to ship scalable solutions that solve real business problems.',
+    'I’m a Full-Stack Web Developer in Jakarta with more than five years of professional experience. I hold a Bachelor’s degree in Informatics Engineering from Universitas Indraprasta PGRI.',
+    'I work on both sides of the product: I design clean, modern interfaces and build solid backends with PHP, Laravel, and CodeIgniter. I like working closely with clients and teams, so what we build actually solves the problem and is easy to grow.',
   ],
   facts: [
     { icon: 'bi-geo-alt', label: 'Location', value: 'Jakarta, Indonesia' },
@@ -79,7 +79,7 @@ export const experience = [
     period: 'Apr 2019 – Jun 2022',
     company: 'PT Khatulistiwa Mandala',
     points: [
-      'Maintained and optimised existing web applications for performance and reliability',
+      'Maintained and optimized existing web applications for performance and reliability',
       'Developed backend services and web applications with native PHP and Laravel',
       'Carried out testing, debugging, and iterative performance improvements',
     ],
@@ -102,8 +102,8 @@ export const organization = [
     company: 'Basketball Student Activity Unit, Universitas Indraprasta PGRI',
     points: [
       'Distributed training schedules and announcements through WhatsApp and Instagram',
-      'Planned and published consistent social media content to grow the club’s online presence',
-      'Designed posters and seasonal campaigns that increased member engagement',
+      'Planned and posted regular social media content to grow the club’s online presence',
+      'Designed posters and seasonal campaigns that got more members involved',
     ],
   },
 ]
@@ -199,7 +199,7 @@ export const testimonials = [
   },
   {
     quote:
-      'We needed a centralised, secure, and stable system, and Ikhsan delivered exactly that with SafeZone. The application is highly reliable for managing officer data and serves as our information centre',
+      'We needed a centralized, secure, and stable system, and Ikhsan delivered exactly that with SafeZone. The application is highly reliable for managing officer data and serves as our information center',
     photo: t('testimonials-3.webp'),
     name: 'Dian Novita',
     title: 'Management, Meadow Green Residence 3',

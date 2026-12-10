@@ -1,131 +1,127 @@
 // Terjemahan Bahasa Indonesia untuk projects.js, dikunci per slug.
 // Field yang tidak ditulis di sini (gambar, stack, link, dll.) otomatis ikut versi English.
 // Project baru tanpa terjemahan tetap tampil, hanya dalam Bahasa Inggris.
+// Gaya bahasa: natural dan profesional, bukan terjemahan kata per kata dari versi English.
 
 export const projectsId = {
   'sdi-web': {
     title: 'Website Sumber Data Indonesia',
-    summary: 'Website korporat yang dibangun menyeluruh, dari desain database hingga komponen frontend yang responsif',
+    summary: 'Website perusahaan yang saya kerjakan dari awal sampai akhir, dari desain database hingga tampilan frontend yang responsif',
     overview:
-      'Pengembangan full-stack website korporat PT Sumber Data Indonesia untuk memperkuat kredibilitas digital perusahaan dan menyajikan solusi enterprise-nya dengan jelas.',
+      'Pengembangan full-stack website PT Sumber Data Indonesia, untuk memperkuat citra digital perusahaan dan menjelaskan solusi enterprise-nya dengan lebih jelas.',
     challenge:
-      'Perusahaan membutuhkan platform yang cepat, andal, dan sepenuhnya responsif untuk layanan korporatnya. Tantangan utamanya adalah mengubah desain visual yang rapi menjadi aplikasi berperforma tinggi dengan waktu muat singkat dan perilaku yang konsisten di semua perangkat.',
+      'Perusahaan butuh website yang cepat, stabil, dan nyaman dibuka di perangkat apa pun. Tantangannya adalah mengubah desain yang sudah rapi menjadi website yang ringan, cepat dimuat, dan tampil konsisten di semua ukuran layar.',
     solution:
-      'Saya menangani pengembangan dari awal hingga akhir, mulai dari struktur proyek dan desain database hingga komponen frontend yang dinamis. Standar kode yang bersih dan optimasi performa menghasilkan platform responsif yang memenuhi ekspektasi enterprise modern.',
+      'Saya mengerjakan semuanya dari awal sampai akhir: struktur proyek, desain database, hingga komponen frontend yang dinamis. Kode yang rapi dan optimasi performa menghasilkan website responsif yang sesuai standar perusahaan modern.',
   },
   'asset-system': {
     title: 'Sistem Manajemen Aset Kampus',
     client: 'Universitas Muhammadiyah Bandung',
-    summary: 'Platform inventaris dengan label QR dan pelacakan perpindahan untuk ribuan aset institusi',
-    overview:
-      'Platform inventaris berbasis web yang memusatkan, mengatur, dan memantau ribuan aset institusi dalam satu database.',
+    summary: 'Sistem inventaris dengan label QR dan pelacakan perpindahan untuk ribuan aset kampus',
+    overview: 'Aplikasi web untuk mendata, mengatur, dan memantau ribuan aset kampus dalam satu database.',
     challenge:
-      'Pencatatan aset masih manual, sehingga identifikasi barang dan pengecekan status lambat dan rawan kesalahan. Tanpa sistem terpusat, sulit menjaga daftar induk yang akurat atau melacak aset yang berpindah antar unit dan ruangan.',
+      'Aset masih dicatat manual, jadi mencari barang dan mengecek statusnya lambat dan sering salah. Tanpa sistem terpusat, daftar aset sulit dijaga tetap akurat, apalagi saat barang berpindah antar unit dan ruangan.',
     solution:
-      'Saya membangun sistem inventaris berbasis QR code untuk identifikasi cepat dan pelabelan digital, ditambah modul Asset Movement Tracking yang mencatat setiap perpindahan antar unit dan ruangan. Riwayat perubahan untuk setiap pembaruan status memberi institusi jejak audit yang andal.',
+      'Saya membangun sistem inventaris berbasis QR code supaya setiap aset bisa dikenali dengan cepat lewat label digital, ditambah modul Asset Movement Tracking yang mencatat setiap perpindahan antar unit dan ruangan. Setiap perubahan status tersimpan riwayatnya, jadi kampus punya jejak audit yang bisa dipertanggungjawabkan.',
   },
   zetta: {
     title: 'Website Zetta-Net',
-    summary: 'Website ISP dengan katalog paket dan formulir pra-survei online yang terhubung ke backend',
+    summary: 'Website ISP dengan katalog paket internet dan formulir pra-survei online yang langsung masuk ke sistem',
     overview:
-      'Website perusahaan untuk Zetta-Net, penyedia layanan internet, yang menjadi kanal digital utama untuk menjaring pelanggan baru dan menampilkan paket internetnya.',
+      'Website untuk Zetta-Net, penyedia layanan internet, yang menjadi pintu utama untuk mendapatkan pelanggan baru dan menampilkan paket-paketnya.',
     challenge:
-      'Zetta-Net membutuhkan situs yang profesional sekaligus fungsional: mampu menjelaskan paket layanan yang kompleks dengan jelas, membangun kepercayaan calon pelanggan, dan menggantikan proses permintaan pra-survei yang masih manual.',
+      'Zetta-Net butuh website yang terlihat profesional sekaligus berguna: menjelaskan pilihan paket dengan mudah dipahami, meyakinkan calon pelanggan, dan menggantikan permintaan pra-survei yang selama ini masih manual.',
     solution:
-      'Saya membangun zetta.net.id dari nol dengan alur pengguna yang jelas, mulai dari melihat paket hingga mengirim formulir pra-survei yang terintegrasi langsung dengan backend. Penerimaan leads jadi lebih cepat dan jauh lebih terstruktur.',
+      'Saya membangun zetta.net.id dari nol dengan alur yang jelas, mulai dari melihat paket sampai mengisi formulir pra-survei yang langsung tersambung ke backend. Calon pelanggan yang masuk jadi lebih cepat ditangani dan lebih tertata.',
   },
   asiagate: {
     title: 'Website Asiagate',
-    summary: 'Website korporat responsif dan portal layanan untuk penyedia solusi IT dan telekomunikasi',
+    summary: 'Website perusahaan yang responsif untuk penyedia solusi IT dan telekomunikasi',
     overview:
-      'Website perusahaan yang modern dan responsif untuk menampilkan layanan Asiagate dan memposisikannya sebagai penyedia solusi IT dan telekomunikasi yang kredibel.',
+      'Website perusahaan yang modern dan responsif untuk menampilkan layanan Asiagate dan memperkuat posisinya sebagai penyedia solusi IT dan telekomunikasi yang tepercaya.',
     challenge:
-      'Website sebelumnya sudah ketinggalan zaman, sulit diperbarui, dan tidak ramah mobile, sehingga kurang mampu menarik klien korporat.',
+      'Website lamanya sudah ketinggalan zaman, susah diperbarui, dan tidak nyaman dibuka di HP, sehingga kurang meyakinkan bagi klien korporat.',
     solution:
-      'Saya mendesain dan mengembangkan situs baru dari nol dengan CodeIgniter 3, berfokus pada desain yang bersih, navigasi intuitif, dan performa cepat. Layout yang sepenuhnya responsif nyaman dipakai dari desktop hingga mobile dan memudahkan calon klien untuk menghubungi.',
+      'Saya mendesain dan membangun ulang website-nya dari nol dengan CodeIgniter 3, dengan fokus pada tampilan yang bersih, navigasi yang mudah, dan loading yang cepat. Layout-nya nyaman dibuka dari desktop sampai HP, dan calon klien jadi lebih mudah menghubungi.',
   },
   lovo: {
     title: 'Website Lovo Agency',
-    summary: 'Company profile yang playful dan kaya animasi, menghadirkan desain brand 3D ke web',
-    overview:
-      'Website company profile yang hidup dan mengekspresikan identitas Lovo sebagai agensi kreatif yang inovatif dan playful.',
+    summary: 'Company profile yang playful dan penuh animasi, membawa desain brand 3D ke web',
+    overview: 'Website company profile yang hidup dan mencerminkan karakter Lovo sebagai agensi kreatif yang inovatif dan playful.',
     challenge:
-      'Sebagai agensi baru, Lovo membutuhkan situs yang informatif sekaligus menangkap karakter brand-nya yang khas, dengan landing page yang cukup kuat untuk meninggalkan kesan pertama bagi calon klien.',
+      'Sebagai agensi baru, Lovo butuh website yang tidak hanya informatif, tapi juga menunjukkan karakter brand-nya yang khas, dengan landing page yang langsung berkesan bagi calon klien.',
     solution:
-      'Saya menerjemahkan desain visual 3D yang kaya menjadi website responsif dan interaktif dengan Bootstrap dan jQuery, memastikan setiap elemen visual dan animasi tampil dengan benar di semua perangkat.',
+      'Saya mengubah desain visual 3D yang detail menjadi website responsif dan interaktif dengan Bootstrap dan jQuery, dan memastikan setiap visual dan animasi tampil dengan benar di semua perangkat.',
   },
   hellocation: {
-    summary: 'Sistem pendukung keputusan untuk meranking kandidat karyawan terbaik dengan metode SAW',
+    summary: 'Sistem pendukung keputusan untuk memilih karyawan terbaik dengan metode SAW',
     overview:
-      'Sistem Pendukung Keputusan (SPK) berbasis web yang membantu HR memilih karyawan berkinerja terbaik secara objektif menggunakan metode Simple Additive Weighting (SAW).',
+      'Sistem Pendukung Keputusan (SPK) berbasis web yang membantu HR memilih karyawan berkinerja terbaik secara objektif dengan metode Simple Additive Weighting (SAW).',
     challenge:
-      'Pemilihan karyawan dilakukan secara manual dan subjektif, sehingga memakan waktu dan sulit menjaga penilaian tetap adil dan konsisten di berbagai kriteria.',
+      'Pemilihan karyawan terbaik masih dilakukan manual dan subjektif. Prosesnya lama, dan penilaiannya sulit dibuat adil dan konsisten untuk semua kriteria.',
     solution:
-      'Admin HR dapat mengelola kriteria, sub-kriteria, dan data karyawan, lalu sistem menghitung dan meranking kandidat secara otomatis. Proses seleksi kini lebih cepat, transparan, dan berbasis data.',
+      'Admin HR cukup mengatur kriteria, sub-kriteria, dan data karyawan, lalu sistem menghitung dan mengurutkan kandidat secara otomatis. Proses seleksi jadi lebih cepat, transparan, dan berdasarkan data.',
   },
   safezone: {
-    summary: 'Portal keamanan dan pusat informasi untuk komunitas perumahan',
-    overview:
-      'Platform web yang berfungsi sebagai pusat informasi dan portal keamanan untuk kompleks perumahan Meadow Green Residence 3.',
+    summary: 'Portal keamanan dan pusat informasi untuk warga perumahan',
+    overview: 'Website yang menjadi pusat informasi sekaligus portal keamanan untuk perumahan Meadow Green Residence 3.',
     challenge:
-      'Pengelola membutuhkan lebih dari sekadar profil perumahan: sebuah portal terpusat tempat warga menemukan informasi penting dan petugas mengelola data keamanan secara efisien.',
+      'Pengelola tidak hanya butuh profil perumahan, tapi juga satu portal tempat warga mencari informasi penting dan petugas mengelola data keamanan dengan mudah.',
     solution:
-      'Saya membangun SafeZone dengan Laravel dan MySQL, merancang model data keamanan dan antarmuka yang bersih serta mudah dinavigasi warga. SafeZone menjadi pusat informasi yang profesional dan fondasi bagi operasional keamanan yang lebih terstruktur.',
+      'Saya membangun SafeZone dengan Laravel dan MySQL, mulai dari merancang struktur data keamanan sampai tampilan yang bersih dan mudah dipakai warga. Hasilnya, perumahan punya pusat informasi yang profesional dan operasional keamanan yang lebih tertata.',
   },
   simpati223: {
-    summary: 'Buku agenda surat digital untuk tata usaha sekolah, menggantikan pencatatan tulis tangan',
-    overview:
-      'Aplikasi web yang mendigitalkan pencatatan surat masuk dan surat keluar untuk bagian tata usaha SMPN 223 Jakarta.',
+    summary: 'Buku agenda surat digital untuk tata usaha sekolah, pengganti pencatatan tulis tangan',
+    overview: 'Aplikasi web untuk mencatat surat masuk dan surat keluar secara digital di bagian tata usaha SMPN 223 Jakarta.',
     challenge:
-      'Surat dicatat secara manual, sehingga prosesnya lambat, rawan kehilangan data, dan pencarian arsip menjadi sulit. Tata usaha membutuhkan satu sistem terpusat.',
+      'Surat masih dicatat tangan, jadi prosesnya lambat, data mudah hilang, dan arsip lama sulit dicari. Tata usaha butuh satu sistem untuk semua catatan surat.',
     solution:
-      'Saya membangun Simpati 223 dari nol dengan PHP native agar admin dapat mencatat, mencari, dan mengelola seluruh arsip surat dengan mudah. Efisiensi kerja harian meningkat dan risiko kehilangan dokumen penting berkurang.',
+      'Saya membangun Simpati 223 dari nol dengan PHP native, supaya admin bisa mencatat, mencari, dan mengelola semua arsip surat dengan mudah. Pekerjaan harian jadi lebih cepat dan risiko dokumen penting hilang berkurang.',
   },
   'expert-system': {
     title: 'Sistem Pakar Diagnosis ISPA',
-    summary: 'Sistem pakar desktop untuk mendiagnosis infeksi saluran pernapasan akut dengan metode forward chaining',
+    summary: 'Sistem pakar desktop untuk diagnosis ISPA dengan metode forward chaining',
     overview:
-      'Aplikasi desktop Java yang membantu petugas Palang Merah Indonesia (PMI) mendiagnosis Infeksi Saluran Pernapasan Akut (ISPA) secara akurat dengan metode sistem pakar.',
+      'Aplikasi desktop berbasis Java yang membantu petugas Palang Merah Indonesia (PMI) mendiagnosis Infeksi Saluran Pernapasan Akut (ISPA) dengan metode sistem pakar.',
     challenge:
-      'Petugas lapangan membutuhkan alat yang cepat dan terstandar untuk diagnosis awal ISPA. Proses manual lambat dan hasilnya berbeda-beda antar petugas.',
+      'Petugas lapangan butuh alat bantu yang cepat dan seragam untuk diagnosis awal ISPA. Kalau manual, prosesnya lambat dan hasilnya bisa berbeda-beda antar petugas.',
     solution:
-      'Saya mengembangkan aplikasi Java Swing mandiri yang memandu pengguna melalui proses diagnosis dengan forward chaining, memberikan hasil yang konsisten, dan menyimpan riwayat diagnosis. Pemisahan peran admin dan anggota menjaga data tetap aman dan tertata.',
+      'Saya mengembangkan aplikasi Java Swing yang memandu pengguna langkah demi langkah dengan forward chaining, memberikan hasil yang konsisten, dan menyimpan riwayat diagnosis. Hak akses admin dan anggota dipisah supaya data tetap aman dan rapi.',
   },
   sipenja: {
-    summary: 'Sistem pendukung keputusan untuk memilih penerima bantuan KJP secara adil dengan metode SAW',
+    summary: 'Sistem pendukung keputusan untuk memilih penerima KJP secara adil dengan metode SAW',
     overview:
-      'Sistem Pendukung Keputusan berbasis desktop yang secara objektif memilih siswa yang layak menerima bantuan program KJP (Kartu Jakarta Pintar) dengan metode SAW.',
+      'Sistem Pendukung Keputusan berbasis desktop untuk memilih siswa yang layak menerima bantuan KJP (Kartu Jakarta Pintar) secara objektif dengan metode SAW.',
     challenge:
-      'Sekolah membutuhkan cara yang adil dan transparan untuk menentukan siswa penerima bantuan KJP. Seleksi manual dengan banyak variabel rawan bias dan sulit dipertanggungjawabkan.',
+      'Sekolah butuh cara yang adil dan transparan untuk menentukan siswa penerima KJP. Kalau diseleksi manual dengan banyak pertimbangan, hasilnya rawan subjektif dan sulit dipertanggungjawabkan.',
     solution:
-      'Saya merancang dan membangun Sipenja agar admin dapat memasukkan data siswa dan kriteria penilaian, lalu sistem menghitung skor dan menghasilkan daftar peringkat penerima yang paling layak.',
+      'Saya merancang dan membangun Sipenja: admin memasukkan data siswa dan kriteria penilaian, lalu sistem menghitung skor dan menyusun peringkat siswa yang paling layak menerima bantuan.',
   },
   'sdi-figma': {
     title: 'UI/UX Sumber Data Indonesia',
-    summary: 'Desain antarmuka responsif dan prototipe interaktif untuk website korporat',
+    summary: 'Desain UI responsif dan prototipe interaktif untuk website perusahaan',
     overview:
-      'Desain antarmuka yang modern dan responsif untuk website korporat, dirancang agar terasa intuitif dan membangun otoritas digital.',
+      'Desain tampilan website perusahaan yang modern dan responsif, dibuat supaya mudah dipahami pengunjung dan memperkuat citra perusahaan.',
     challenge:
-      'Perusahaan menginginkan identitas digital yang segar. Tantangannya adalah menyajikan layanan enterprise yang kompleks lewat desain yang bersih dan minimalis, yang mengomunikasikan kepercayaan dan kejelasan kepada audiens korporat yang beragam.',
+      'Perusahaan ingin tampilan digital yang lebih segar. Tantangannya adalah menyajikan layanan enterprise yang rumit lewat desain yang bersih dan minimalis, tapi tetap terasa tepercaya dan jelas bagi berbagai klien korporat.',
     solution:
-      'Saya membuat wireframe, struktur komponen, dan prototipe interaktif dengan prinsip user-centred untuk arsitektur informasi yang jelas, call to action yang kuat, dan layout yang menyesuaikan dari desktop hingga mobile.',
+      'Saya membuat wireframe, struktur komponen, dan prototipe interaktif dengan pendekatan yang berpusat pada pengguna: informasi tersusun jelas, tombol ajakan (call to action) menonjol, dan layout menyesuaikan dari desktop sampai HP.',
   },
   meetinghub: {
-    summary: 'Sistem pemesanan ruang rapat untuk efisiensi, sinkronisasi jadwal, dan kolaborasi yang lancar',
-    overview:
-      'Platform berbasis web yang memusatkan pemesanan ruang rapat, pengaturan jadwal, dan pemantauan penggunaan ruang rapat institusi dalam satu sistem terintegrasi.',
+    summary: 'Sistem pemesanan ruang rapat supaya jadwal tidak bentrok dan kerja tim lebih lancar',
+    overview: 'Aplikasi web untuk memesan ruang rapat, mengatur jadwal, dan memantau pemakaian ruangan dalam satu sistem.',
     challenge:
-      'Pemesanan ruang rapat secara manual sering menimbulkan bentrok jadwal (double booking), menyulitkan pencarian ruangan kosong secara real-time, dan tidak meninggalkan jejak audit yang jelas tentang siapa yang memakai ruangan.',
+      'Pemesanan ruang rapat secara manual sering bikin jadwal bentrok (double booking), ruangan kosong sulit dicek secara real-time, dan tidak ada catatan jelas siapa yang memakai ruangan.',
     solution:
-      'Saya membangun portal MeetingHub yang memungkinkan pengguna memesan ruangan dengan cepat, menyinkronkan jadwal antar divisi secara otomatis, dan menyediakan portal manajemen untuk memantau serta mengelola fasilitas rapat secara terpusat dan efisien.',
+      'Saya membangun MeetingHub supaya pengguna bisa memesan ruangan dengan cepat dan jadwal antar divisi tersinkron otomatis. Ada juga portal admin untuk memantau dan mengelola semua ruang rapat dari satu tempat.',
   },
   zflow: {
-    summary: 'Sistem pengajuan dokumen dan alur persetujuan bertingkat untuk divisi internal',
+    summary: 'Sistem pengajuan dokumen dengan persetujuan bertingkat untuk divisi internal',
     overview:
-      'Platform web internal yang mendigitalkan pengajuan dokumen, mulai dari pengajuan dan persetujuan bertingkat hingga PDF akhir, dengan pelacakan lengkap setiap pengajuan di satu tempat.',
+      'Aplikasi web internal untuk mengurus dokumen secara digital, dari pengajuan, persetujuan bertingkat, sampai PDF akhir, dan setiap pengajuan bisa dilacak di satu tempat.',
     challenge:
-      'Pengajuan dokumen seperti payroll, pengadaan, dan formulir HR masih ditangani manual, sehingga persetujuan lambat, sulit dilacak, dan mudah hilang. Setiap jenis dokumen juga membutuhkan template dan rantai persetujuannya sendiri.',
+      'Dokumen seperti payroll, pengadaan, dan formulir HR masih diurus manual, jadi persetujuannya lambat, sulit dilacak, dan berkas mudah hilang. Setiap jenis dokumen juga punya template dan alur persetujuan sendiri.',
     solution:
-      'Saya membangun ZFlow dengan portal terpisah untuk user dan admin. User mengajukan permintaan beserta lampiran dan memantau setiap tahap persetujuan di timeline, sementara admin mengelola jenis dokumen, template, dan alur persetujuan per jenis dokumen. Pengajuan yang disetujui dapat diunduh sebagai PDF, dan dashboard menyoroti jenis dokumen yang belum memiliki template atau alur persetujuan.',
+      'Saya membangun ZFlow dengan portal terpisah untuk user dan admin. User mengajukan permintaan beserta lampiran dan bisa memantau setiap tahap persetujuan lewat timeline. Admin mengatur jenis dokumen, template, dan alur persetujuannya. Pengajuan yang sudah disetujui bisa diunduh sebagai PDF, dan dashboard menandai jenis dokumen yang belum punya template atau alur persetujuan.',
   },
 }

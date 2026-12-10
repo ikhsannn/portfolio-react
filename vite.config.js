@@ -43,7 +43,7 @@ function localizePage(html, url, lang, pg) {
 
 // Deskripsi halaman utama versi Indonesia (versi English ada di index.html)
 const homeDescriptionId =
-  'Ikhsan Abdillah adalah full-stack web developer di Jakarta dengan pengalaman 5+ tahun membangun aplikasi web yang cepat dan andal dengan CodeIgniter, Laravel, dan tools frontend modern.'
+  'Ikhsan Abdillah, full-stack web developer di Jakarta dengan pengalaman lebih dari 5 tahun. Membuat aplikasi web yang cepat dan stabil dengan CodeIgniter, Laravel, dan tools frontend modern.'
 
 // Saat build: bikin HTML per project dan per bahasa (supaya preview link WhatsApp/LinkedIn menampilkan
 // project-nya, dan Google mengenali versi /id), plus sitemap.xml dan robots.txt.
